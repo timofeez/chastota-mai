@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Частота МАИ · Сравнение</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;font:14px Arial,sans-serif}
+nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;background:#222;color:white}
+button,select{font:inherit;background:#222;color:white;border:1px solid #999;padding:8px 14px;border-radius:4px;cursor:pointer;min-height:40px}
+button[aria-pressed=true]{color:#111;background:white;border-color:white}
+select{margin-left:24px}
+iframe{flex:1;width:100%;border:0}
+@media(max-width:600px){nav{gap:4px}select,button{margin:0;font-size:12px;padding:4px}select{max-width:40vw}}
+</style>
+<nav aria-label="Сравнить оформление">
+<button aria-pressed="false">Гибрид</button><button aria-pressed="true">Редакция 2</button>
+<select aria-label="Раздел">
+<option value="about">Первый экран</option><option value="map">Карта звуков</option>
+<option value="archive" selected>Самописец</option><option value="meet">Встречи</option>
+</select></nav>
+<iframe title="Примерка сайта"></iframe>
+<template id="old">OLD_PAGE</template>
+<template id="new">NEW_PAGE</template>
+<script>
+const frame=document.querySelector('iframe'), menu=document.querySelector('select');
+const buttons=document.querySelectorAll('button');
+function jump(){
+  frame.contentDocument.getElementById(menu.value)?.scrollIntoView();
+}
+menu.onchange=jump;
+frame.onload=async()=>{
+  const doc=frame.contentDocument;
+  doc.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link)return;
+    event.preventDefault();
+    doc.getElementById(link.hash.slice(1))?.scrollIntoView();
+  });
+  await doc.fonts.ready;
+  jump();
+  frame.contentWindow.onscroll=()=>{
+    const visible=[...menu.options].filter(o=>doc.getElementById(o.value).getBoundingClientRect().top<frame.clientHeight*.42);
+    menu.value=visible.at(-1)?.value||'about';
+  };
+};
+buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+  frame.srcdoc=document.querySelectorAll('template')[i].content.textContent;
+});
+buttons[1].click();
+</script></html>

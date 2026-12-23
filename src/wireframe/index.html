@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Частота МАИ — интерактивный прототип</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 46 36"><path d="M3 16v6m6-11v16M15 5v27M21 0v36M27 8v22M33 4v23m6-16v11m6-7v4" stroke="currentColor" stroke-width="3.5"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<header><div class="wrap row">
+<a href="#top" class="brand"><svg><use href="#logo"/></svg>Частота МАИ</a>
+<nav id="links"><a href="#about">О лаборатории</a><a href="#map">Карта звуков</a><a href="#archive">Бортовой самописец</a></nav>
+<a class="meetLink" href="#meet">Встречи в 19:30 <span>↗</span></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню">☰</button>
+</div></header>
+<main>
+<section id="about" class="wrap hero">
+<div>
+<div class="meta"><i></i> Студенческая лаборатория звука</div>
+<h1>Как звучит<br>твой МАИ?</h1>
+<p>Записываем звуки Московского авиационного института и превращаем их в музыку. Попробуй собрать свой первый трек прямо на карте кампуса.</p>
+<a class="btn" href="#map" id="start">Услышать МАИ <span>↓</span></a>
+</div>
+<div class="cover">
+<div class="meta row"><span>FIG. 01 &nbsp; / &nbsp; Сигнал</span><span>96 BPM</span></div>
+<svg id="wave" viewBox="0 0 600 325" role="img" aria-label="Объёмная сетка звуковой волны"></svg>
+<div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать микс</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
+</div>
+</section>
+<section class="wrap block" id="map">
+<div class="sectionHead">
+<div><div class="meta">01 &nbsp; / &nbsp; Карта звуков</div><h2>Сыграй на МАИ</h2></div>
+<div class="modes" role="group" aria-label="Режим карты">
+<button id="campus" aria-pressed="true">Звуки кампуса</button><button id="music" aria-pressed="false">Музыка</button>
+</div></div>
+<p id="hint"></p>
+<div class="desk">
+<div class="scheme">
+<svg id="buildings" viewBox="0 0 800 440" aria-label="Условная схема кампуса" role="img"></svg>
+<span class="meta legend">МАИ &nbsp; / &nbsp; Условная схема</span>
+<button class="pin one" data-point="0"><b>01</b><span>Лаборатория</span></button>
+<button class="pin two" data-point="1"><b>02</b><span>Компьютерный класс</span></button>
+</div>
+<div class="smallList"><button data-point="0">01 · Лаборатория</button><button data-point="1">02 · Компьютерный класс</button></div>
+<aside>
+<div id="detail">
+<div class="row meta"><span id="number"></span><span>Демозвук</span></div>
+<h3 id="title"></h3><div id="place"></div>
+<div id="bars" aria-hidden="true"></div>
+<div class="row"><button id="listen" class="btn">▶ Слушать</button><span class="meta" id="time">0:00 / 0:03</span></div>
+<a id="storyLink" href="#archive">История записи <span>↘</span></a>
+</div>
+<div id="mix" hidden>
+<div class="row meta"><span>Микс · Демо</span><span>96 BPM</span></div>
+<h3 id="count" aria-live="polite"></h3>
+<button class="track" data-point="0">01 &nbsp; Реле · пульс</button>
+<button class="track" data-point="1">02 &nbsp; Клавиши · ритм</button>
+<button class="btn" id="pause">Пауза</button>
+<button id="reset">Остановить всё</button>
+</div>
+<a href="#meet" class="toMeet">Встречи в 19:30 ↗</a>
+</aside>
+</div>
+</section>
+<section class="wrap block story" id="archive">
+<div><div class="meta">02 &nbsp; / &nbsp; Бортовой самописец</div>
+<svg class="tape" viewBox="0 0 420 258" role="img" aria-label="Кассета с записью 01">
+<rect x="2" y="2" width="416" height="254" rx="14" fill="#222"/>
+<rect x="18" y="18" width="384" height="179" rx="9" fill="#eee"/>
+<path d="M18 72H402M18 164H402M18 175H402" stroke="#222" stroke-width="3"/>
+<rect x="79" y="86" width="262" height="65" rx="33" fill="#222"/>
+<g fill="#eee" stroke="#888" stroke-width="6" stroke-dasharray="6 6"><circle cx="113" cy="118" r="20"/><circle cx="307" cy="118" r="20"/></g>
+<rect x="159" y="105" width="102" height="26" fill="#eee"/>
+<path d="M76 250L87 209H333L344 250Z" fill="#444"/>
+<text x="33" y="55" font-size="24" font-weight="bold">Частота МАИ</text><text x="325" y="55" font-size="21">A / 01</text>
+</svg></div>
+<article><div class="meta">17:42 · Лаборатория электроники</div>
+<h2>До щелчка</h2><small>Художественная зарисовка</small>
+<p>В конце пары в лаборатории стало так тихо, что мы услышали, как за стеной кто-то печатает. На нашем стенде должна была загореться лампочка. Я смотрела на неё, а сосед по столу почему-то наклонился к коробке с реле.</p>
+<p>— Слышишь?</p>
+<p>Щёлк. Лампочка загорелась. Из-за стены почти сразу ответили три клавиши.</p>
+<p>На перемене мы попробовали повторить этот разговор. Я стучала карандашом по столу, он отвечал по крышке ноутбука. Через минуту к нам подключилась последняя парта.</p>
+<div class="actions"><a id="back" href="#map">Послушать реле ↑</a><a id="compose" href="#map">Собрать ритм ↑</a></div>
+</article></section>
+<section id="meet"><div class="wrap event">
+<div><div class="meta">03 &nbsp; / &nbsp; Встречи в 19:30</div><h2>Механический бит</h2>
+<p>За час превратим звуки двух обычных предметов в общий ритм. В парах запишем звуки на телефон, выберем фрагменты и соберём из них петлю.</p>
+<p>Возьми телефон и наушники. Можно прийти одному, без музыкальной подготовки.</p></div>
+<div class="ticket"><div class="meta">Учебный пример</div>
+<h3>19 марта 2027</h3><strong>19:30–20:30 · Кампус МАИ</strong><p>Место сбора уточняется</p>
+<button class="btn" id="join">Записаться на встречу <span>↗</span></button></div>
+</div></section>
+</main>
+<footer class="wrap row"><a class="brand" href="#top"><svg><use href="#logo"/></svg>Частота МАИ</a><small>Учебный прототип · Контакты клуба уточняются</small><a href="#top">Наверх ↑</a></footer>
+<dialog id="dialog" aria-labelledby="modalTitle">
+<button class="close" aria-label="Закрыть">×</button><div class="meta">Учебный пример</div>
+<h3 id="modalTitle"></h3><p>«Механический бит»<br>19 марта 2027 · 19:30–20:30<br>Кампус МАИ</p>
+<p id="notice"></p><button id="confirm" class="btn"></button>
+</dialog>
+<div id="player" hidden><span></span><button>■ Стоп</button></div>
+<div id="error" role="alert" hidden>Не удалось включить звук. <button>Попробовать ещё раз</button></div>
+<script src="app.js"></script>
+</body></html>

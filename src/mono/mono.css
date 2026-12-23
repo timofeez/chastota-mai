@@ -1,0 +1,136 @@
+html{scroll-padding-top:124px}
+body{--paper:#fafaf8;--ink:#191a19;--line:#c4c6c3;--fog:#eaece9;--blue:var(--ink);--orange:var(--ink);--muted:#505050;--panel:white;--outline:#999;--map:#d2d3d0;--r:6px;--dark:#161616}
+.looks{display:flex;align-items:center;justify-content:center;height:44px;background:#dededc;color:#171717;gap:6px;border-bottom:1px solid #bbb}
+.looks button{min-height:32px;padding:4px 15px;border-radius:4px;font:500 13px 'IBM Plex Mono'}
+.looks button[aria-pressed=true]{color:white;background:#171717}
+#compare{margin-left:16px;border:1px solid #999}
+.mark{display:flex}
+:focus-visible{outline:2px dashed currentColor}
+header{z-index:8}
+.hero{padding-block:clamp(38px,4.4vw,70px)}
+.hero h1 span{display:block}
+.cover{padding:0;background:none}
+.cover>.row{padding-inline:0}
+.cover>#wave,.cover>#scope,.cover>#deck,.cover>figure{display:none;width:100%;margin:12px auto}
+[data-look="1"] .cover>#wave,[data-look="2"] .cover>#scope,[data-look="3"] .cover>#deck,[data-look="4"] .cover>figure{display:block}
+.cover>.meta{font-weight:500;letter-spacing:1.5px}
+[data-look="1"] #wave{background:radial-gradient(#c9cbc8 .85px,transparent 1px) center/16px 16px}
+#preview svg,.btn,.track[aria-pressed=true],.entry[aria-pressed=true],.pin[aria-pressed=true],#audition,.smallList button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.btn:hover:not(:disabled){background:var(--muted)}
+.hero p,#place,small,#hint,.mapNote,.intro,.entry small{color:var(--muted)}
+.pin b,.pin[aria-pressed=true] b{color:#151515;background:#e6e6e6}
+.entry[aria-pressed=true] b,.entry[aria-pressed=true] small{color:var(--paper)}
+.desk,.pin[aria-pressed=false],#fullMap{background:var(--panel)}
+.scheme{background:var(--paper)}
+.pin{box-shadow:0 2px 6px #0001}
+.atlas [fill="#b3c6df"]{fill:var(--map);stroke:var(--outline)}
+.atlas [fill="#e1e9f4"]{fill:var(--fog);stroke:var(--outline)}
+.atlas [fill="#688ffe"]{fill:var(--outline);stroke:var(--ink)}
+.atlas [fill="#213f65"],.atlas [fill="#4a6486"]{fill:var(--ink)}
+.atlas [stroke="#fff"]{stroke:var(--panel)}
+.atlas [stroke="#1948c6"]{stroke:var(--ink)}
+.atlas [stroke="#82a595"]{stroke:var(--outline)}
+.atlas [stroke="#cad6e5"]{stroke:var(--line)}
+#original img{filter:grayscale(1)}
+#original form{color:black}
+#original button,#player,#error,#meet{background:var(--dark)}
+#meet .meta{color:#eee}
+.ticket .btn,.ticket .btn:hover{background:#f8f8f7;color:#161616}
+#trace span,#bars span{background:var(--outline)}
+#bars span.past,#trace span.past{background:var(--ink)}
+#gallery{width:min(1320px,96%);padding:22px;max-height:94dvh;color:#151515;background:#f1f1ef;font:15px/1.5 'Golos Text'}
+#gallery>.row{margin-bottom:14px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.choices article{background:#fff;padding-bottom:16px}
+.choices img{display:block;width:100%}
+.choices button{display:block;text-align:left;width:100%;font-size:18px}
+.choices button span{display:block;margin:16px 18px 8px}
+.choices p,.choices .references{margin:8px 18px;color:#333;font:15px/1.45 'Golos Text';max-width:none}
+.references a{display:inline-block;text-decoration:underline;text-underline-offset:3px;margin-right:14px}
+.choices .type{font:500 12px 'IBM Plex Mono';color:#555}
+body:not([data-look="1"]){font-family:'Golos Text',sans-serif}
+body:not([data-look="1"]) .meta{font-family:'IBM Plex Mono',monospace;font-weight:500}
+body:not([data-look="1"]) :is(.btn,.modes,.modes button,.meetLink,.desk,.entry,.ticket,.track,.pin,#fullMap){border-radius:var(--r)}
+/* Электронная сцена */
+[data-look="2"]{--ink:#f7f7f7;--paper:#080808;--panel:#121212;--muted:#bebebe;--fog:#202020;--line:#414141;--map:#343434;--outline:#717171;--r:0;--dark:#151515}
+[data-look="2"] :is(h1,h2,h3,.brand){font-family:Unbounded;font-weight:700;letter-spacing:-.03em}
+[data-look="2"] .brand{font-size:17px}
+[data-look="2"] h1{font-size:min(5.2vw,74px);line-height:1.13}
+[data-look="2"] h2{font-size:min(3.55vw,52px)}
+[data-look="2"] h3{font-size:clamp(20px,1.9vw,29px)}
+[data-look="2"] .pin.on{box-shadow:0 0 25px #fff5}
+[data-look="2"] .pin[aria-pressed=true] b{background:black;color:white}
+[data-look="2"] .meta{letter-spacing:1.8px}
+[data-look="2"] .log article{background:#131313;padding:28px}
+[data-look="2"] #trace span{border-radius:4px}
+[data-look="2"] .log{gap:0;grid-template-columns:40% 60%}
+[data-look="2"] .entries>.meta{padding-right:16px}
+[data-look="2"] .hero .btn{border-radius:34px}
+/* Студия */
+[data-look="3"]{--paper:#ebeae6;--ink:#1d1c1a;--panel:#f8f7f4;--line:#b6b5b1;--fog:#d4d3cf;--map:#c3c2bd;--outline:#84837f;--r:3px}
+[data-look="3"] :is(h1,h2,h3,.brand){font-family:Oswald;text-transform:uppercase;letter-spacing:-.03em;font-weight:700;line-height:1.08}
+[data-look="3"] h1{font-size:min(7.5vw,110px)}
+[data-look="3"] .cover>.meta{border-bottom:2px solid;padding-bottom:8px}
+[data-look="3"] .desk,[data-look="3"] .log{border:1px solid #878787;box-shadow:0 3px 0 #bbb}
+[data-look="3"] .log{background:var(--panel);gap:0;grid-template-columns:40% 60%}
+[data-look="3"] .log article,[data-look="3"] .entries{padding:24px}
+[data-look="3"] .entry time{font:500 15px 'IBM Plex Mono'}
+[data-look="3"] :is(.btn,.modes button,.track){box-shadow:inset 0 1px 0 #ffffff66,0 2px 0 #888}
+[data-look="3"] .pin b{border-radius:2px}
+[data-look="3"] .meta{letter-spacing:1.6px}
+[data-look="3"] .modes{gap:6px;background:#c7c6c2}
+[data-look="3"] .modes button[aria-pressed=false]{background:#f5f4f1}
+/* Редакционный разворот */
+[data-look="4"]{--ink:#111;--paper:#fff;--line:#aaa;--r:0}
+[data-look="4"] :is(.brand,h1,h2,h3){font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em}
+[data-look="4"] .brand{font-size:29px;font-weight:bold}
+[data-look="4"] h1{font-size:min(7.6vw,114px);line-height:.98}
+[data-look="4"] h1 span{font-style:italic}
+[data-look="4"] .cover>.meta{display:none}
+[data-look="4"] figure img{display:block;width:100%}
+figcaption{font:500 11px 'IBM Plex Mono';text-transform:uppercase;margin-top:8px;letter-spacing:1px}
+[data-look="4"] .hero{padding-block:36px}
+[data-look="4"] .block{border-top:4px double}
+[data-look="4"] .entry span{font:23px Georgia,serif;letter-spacing:-.04em}
+[data-look="4"] .entry small{margin-top:5px;font:14px 'Golos Text'}
+[data-look="4"] .log article p{font:20px/1.55 Georgia,serif}
+[data-look="4"] .log article h3{font-style:italic;font-size:43px}
+[data-look="4"] article h3+p:first-letter{float:left;font:65px/.85 Georgia,serif;margin:5px 8px 0 0}
+[data-look="4"] .meetLink{border-width:0 0 1px;padding:5px 0}
+@media(max-width:1120px){
+header .row{font-size:13px}nav{gap:14px}
+aside{padding:17px}
+[data-look="3"] .entries{padding:12px}
+}
+@media(max-width:760px){
+html{scroll-padding-top:110px}
+.looks{gap:3px}
+.looks button{padding:3px 6px;font-size:11px}
+#compare{margin-left:3px}
+.choices{grid-template-columns:1fr}
+#gallery{padding:12px}
+#gallery>.row{font-size:14px}
+[data-look="2"] h1{font-size:10.4vw}
+[data-look="2"] h2{font-size:7vw}
+[data-look="2"] .brand{font-size:13px}
+[data-look="3"] h1,[data-look="4"] h1{font-size:14vw}
+[data-look="4"] .brand{font-size:20px}
+[data-look="2"] .log article,[data-look="3"] .log article{padding:16px}
+[data-look="4"] .log article p{font-size:18px}
+[data-look="3"] .entry time{font-size:12px}
+[data-look="3"] .brand{font-size:18px}
+[data-look="3"] .entry{gap:6px}
+[data-look="3"] .entry small{font-size:13px}
+.cover>#wave{max-height:none}
+}
+@media(max-width:510px){
+.looks button{font-size:0;padding:0 10px}
+.looks button:before{content:'0' attr(data-n);font-size:14px}
+#compare{font-size:12px}
+#compare:before{content:none}
+}
+@media(max-width:370px){
+.brand svg{width:20px}
+.meetLink{font-size:11px}
+[data-look="2"] .brand{font-size:12px}
+}

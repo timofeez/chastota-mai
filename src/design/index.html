@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Частота МАИ — лаборатория звука</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 46 36"><path d="M3 16v6m6-11v16M15 5v27M21 0v36M27 8v22M33 4v23m6-16v11m6-7v4" stroke="currentColor" stroke-width="3.5"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<header><div class="wrap row">
+<a href="#top" class="brand"><svg><use href="#logo"/></svg>Частота МАИ</a>
+<nav id="links"><a href="#about">О лаборатории</a><a href="#map">Карта звуков</a><a href="#archive">Бортовой самописец</a></nav>
+<a class="meetLink" href="#meet">Встречи в 19:30 <span>↗</span></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню">☰</button>
+</div></header>
+<main>
+<section id="about" class="wrap hero">
+<div>
+<div class="meta"><i></i> Студенческая лаборатория звука</div>
+<h1>Как звучит<br>твой МАИ<em>?</em></h1>
+<p>Записываем звуки Московского авиационного института и превращаем их в музыку. Попробуй собрать свой первый трек прямо на карте кампуса.</p>
+<a class="btn" href="#map" id="start">Услышать МАИ <span>↓</span></a>
+</div>
+<div class="cover">
+<div class="meta row"><span>FIG. 01 &nbsp; / &nbsp; Сигнал</span><span>96 BPM</span></div>
+<svg id="wave" viewBox="0 0 600 325" role="img" aria-label="Объёмная сетка звуковой волны"></svg>
+<div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать микс</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
+</div>
+</section>
+<section class="wrap block" id="map">
+<div class="sectionHead">
+<div><div class="meta">01 &nbsp; / &nbsp; Карта звуков</div><h2>Сыграй на МАИ</h2></div>
+<div class="modes" role="group" aria-label="Режим карты">
+<button id="campus" aria-pressed="true">Звуки кампуса</button><button id="music" aria-pressed="false">Музыка</button>
+</div></div>
+<p id="hint"></p>
+<div class="desk">
+<div class="scheme">
+<div class="atlas">
+<svg viewBox="0 0 875 510" role="img" aria-label="Основная территория МАИ по схеме вуза. Корпус 1 слева от Ритуальной площади на схеме, корпус 7 вдоль Ленинградского шоссе.">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#cad6e5" stroke-width="1"/></pattern></defs>
+<rect width="875" height="510" fill="url(#grid)"/>
+<path d="M29 24H885M90 24L10 310M20 272H233L475 510M480 514L885 110" fill="none" stroke="#fff" stroke-width="28"/>
+<g fill="#4a6486" font-size="15" font-weight="bold" letter-spacing="2"><text x="155" y="29">ЛЕНИНГРАДСКОЕ ШОССЕ</text><text transform="translate(610 397) rotate(-45)">ВОЛОКОЛАМСКОЕ ШОССЕ</text><text transform="translate(249 318) rotate(45)">ДУБОСЕКОВСКАЯ УЛ.</text></g>
+<path d="M53 255L100 61H345V55H676V153H780L811 177 735 254 676 242 467 472 250 255Z" fill="#e1e9f4" stroke="#647fa5" stroke-dasharray="6 4" stroke-width="2"/>
+<g fill="#b3c6df" stroke="#7895b6" stroke-width="1.5">
+<path d="M94 83H110V66H299V103H215V91H128V104H110V130H94Z M77 132H104V222H193V245H77Z M118 131H148V168H138V203H118Z M276 171H299V208H276Z M283 117H299V168H283Z M265 226H299V239H265Z M273 245H286V254H299V278H273Z M208 222H252V236H208Z"/>
+<path d="M330 83H348V91H437V84H454V121H436V102H348V106H330Z M466 89H492V133H528V83H546V136H568V105H584V135H596V94H578V84H604V142H627V84H646V209H614V190H627V151H596V202H578V149H555V202H528V150H495V201H478V148H463V135H478V100H466Z"/>
+<path d="M334 224H351V249H405V236H420V249H474V225H492V282H541V299H474V263H425V300H400V262H334Z M334 307H421V338H334Z M432 318H584V337H451V454H432Z M463 345H522V404H463Z M542 225H555V243H572V225H589V269H574V301H554V270H542Z M620 265L661 224 678 241 638 282Z M758 226L809 171 825 187 776 239Z"/>
+<path fill="#688ffe" stroke="#1843c8" d="M174 115H204V111H244V163H261V198H244V192H231V208H174Z M493 55H649V74H493Z"/>
+</g>
+<g fill="#213f65" font-size="15" font-weight="bold" text-anchor="middle">
+<text x="176" y="83">24А</text><text x="132" y="154">11</text><text x="289" y="199">10</text><text x="393" y="102">ГАК</text><text x="405" y="282">3</text><text x="378" y="328">ДКиТ</text><text x="586" y="153">2</text><text x="564" y="263">4</text><text x="778" y="211">5</text><text x="649" y="258">21</text><text x="493" y="381">ГУК</text>
+<text x="389" y="203" font-size="13">Ритуальная площадь</text>
+</g>
+<g fill="none" stroke="#82a595" stroke-width="9" stroke-dasharray="9 3"><path d="M333 186V147H364V184M417 185V148H444V186"/></g>
+<path stroke="#1948c6" stroke-width="2" fill="none" stroke-dasharray="5 6" d="M211 174Q390 35 570 64"/>
+</svg>
+<button class="pin one" data-point="0"><b>01</b><span>Корпус 1</span></button>
+<button class="pin two" data-point="1"><b>02</b><span>Корпус 7</span></button>
+</div>
+<button id="fullMap">⤢ &nbsp; Вся схема МАИ</button>
+</div>
+<div class="smallList"><button data-point="0">01 · Корпус 1</button><button data-point="1">02 · Корпус 7</button></div>
+<aside>
+<div id="detail">
+<div class="row meta"><span id="number"></span><span>Демозвук</span></div>
+<h3 id="title"></h3><div id="place"></div>
+<div id="bars" aria-hidden="true"></div>
+<div class="row"><button id="listen" class="btn">▶ Слушать</button><span class="meta" id="time">0:00 / 0:03</span></div>
+<a id="storyLink" href="#archive">История записи <span>↘</span></a>
+</div>
+<div id="mix" hidden>
+<div class="row meta"><span>Микс · Демо</span><span>96 BPM</span></div>
+<h3 id="count" aria-live="polite"></h3>
+<button class="track" data-point="0">01 &nbsp; Реле · пульс</button>
+<button class="track" data-point="1">02 &nbsp; Клавиши · ритм</button>
+<button class="btn" id="pause">Пауза</button>
+<button id="reset">Остановить всё</button>
+</div>
+<a href="#meet" class="toMeet">Встречи в 19:30 ↗</a>
+</aside>
+</div>
+</section>
+<div class="wrap mapNote">Демозвуки привязаны к корпусам условно. Основа — <a href="https://hr.mai.ru/campus-mai/" target="_blank" rel="noopener">схема МАИ ↗</a></div>
+<dialog id="original" aria-label="Полная схема МАИ"><form method="dialog"><button class="close" aria-label="Закрыть схему">×</button></form>
+<img src="campus.gif" alt="Полная схема корпусов МАИ с сайта университета"></dialog>
+<section class="wrap block" id="archive">
+<div class="meta">02 &nbsp; / &nbsp; Звуковой архив</div>
+<h2>Бортовой самописец</h2>
+<p class="intro">Один день в МАИ. Две записи и истории, которые за ними стоят.</p>
+<div class="log">
+<div class="entries">
+<div class="meta row"><span>Журнал записей</span><span>01 — 02</span></div>
+<button class="entry" data-log="0"><time>17:42</time><span>До щелчка<small>Корпус 1 · Лаборатория</small></span><b>↗</b></button>
+<button class="entry" data-log="1"><time>18:06</time><span>Последний пробел<small>Корпус 7 · Компьютерный класс</small></span><b>↗</b></button>
+</div>
+<article>
+<div class="meta row"><span id="logId"></span><span>Демозвук</span></div>
+<div class="sound"><button id="audition" aria-label="Слушать запись">▶</button><div id="trace" aria-hidden="true"></div><span class="meta">0:03</span></div>
+<div id="story0"><h3>До щелчка</h3>
+<p>К концу пары в лаборатории стало так тихо, что мы услышали, как за стеной кто-то печатает. Я смотрела на лампочку стенда, а сосед по столу наклонился к коробке с реле.</p>
+<p>— Слышишь?</p>
+<p>Щёлк. Лампочка загорелась. Из-за стены почти сразу ответили три клавиши.</p>
+<p>На перемене мы повторили этот разговор. Я стучала карандашом по столу, он отвечал по крышке ноутбука. Через минуту к нам подключилась последняя парта.</p></div>
+<div id="story1" hidden><h3>Последний пробел</h3>
+<p>Мы десятый раз запускали в симуляторе одну и ту же посадку. На экране вертолёт всё время уводило влево. Кто-то у окна тихонько отбивал пальцами по столу каждую поправку курса.</p>
+<p>На одиннадцатый раз сели ровно. Я нажал пробел, чтобы остановить запись. И в тишине отчётливо услышал, как у окна по инерции отстучали ещё две поправки.</p></div>
+<small>Художественная зарисовка</small>
+<div class="actions"><a id="back" href="#map">Показать на карте ↑</a><a id="compose" href="#map">Собрать ритм ↑</a></div>
+</article></div></section>
+<section id="meet"><div class="wrap event">
+<div><div class="meta">03 &nbsp; / &nbsp; Встречи в 19:30</div><h2>Механический бит</h2>
+<p>За час превратим звуки двух обычных предметов в общий ритм. В парах запишем звуки на телефон, выберем фрагменты и соберём из них петлю.</p>
+<p>Возьми телефон и наушники. Можно прийти одному, без музыкальной подготовки.</p></div>
+<div class="ticket"><div class="meta">Учебный пример</div>
+<h3>19 марта 2027</h3><strong>19:30–20:30 · Кампус МАИ</strong><p>Место сбора уточняется</p>
+<button class="btn" id="join">Записаться на встречу <span>↗</span></button></div>
+</div></section>
+</main>
+<footer class="wrap row"><a class="brand" href="#top"><svg><use href="#logo"/></svg>Частота МАИ</a><small>Учебный прототип · Контакты клуба уточняются</small><a href="#top">Наверх ↑</a></footer>
+<dialog id="dialog" aria-labelledby="modalTitle">
+<button class="close" aria-label="Закрыть">×</button><div class="meta">Учебный пример</div>
+<h3 id="modalTitle"></h3><p>«Механический бит»<br>19 марта 2027 · 19:30–20:30<br>Кампус МАИ</p>
+<p id="notice"></p><button id="confirm" class="btn"></button>
+</dialog>
+<div id="player" hidden><span></span><button>■ Стоп</button></div>
+<div id="error" role="alert" hidden>Не удалось включить звук. <button>Попробовать ещё раз</button></div>
+<script src="app.js"></script>
+</body></html>

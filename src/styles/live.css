@@ -1,0 +1,74 @@
+body{--paper:#F4F7FF;--ink:#0B2546;--blue:#124BD4;--orange:#FF602C;--on:#fff;--face:Manrope;--shade:#425674;--panel:#fff;--night:#0B2546;--accent:#ff8755;--round:6px;--map:#B6CEF7;font-family:'Golos Text',sans-serif}
+body[data-style="2"]{--paper:#0B1118;--ink:#F0F6F4;--blue:#BCFE59;--orange:#70E3FF;--on:#0B1118;--face:Unbounded;--shade:#bfcdd3;--line:#364751;--panel:#131F27;--fog:#203039;--night:#111e26;--accent:#70E3FF;--round:28px;--map:#344a54}
+body[data-style="3"]{--paper:#F6ECD6;--ink:#191915;--blue:#C83114;--orange:#D7AA42;--on:#fff;--face:Oswald;--shade:#51422E;--line:#a99c80;--panel:#FFF7E6;--fog:#E9DBB9;--night:#191915;--accent:#D7AA42;--round:0px;--map:#dfc99e}
+html{scroll-padding-top:126px}
+.switch{background:#242628;display:flex;align-items:center;justify-content:center;height:44px;gap:6px;color:#fff;font:500 13px 'IBM Plex Mono',monospace}
+.switch button{border-radius:3px;min-height:32px;padding:4px 15px;font-weight:500}
+.switch button[aria-pressed=true]{background:white;color:#1b1b1b}
+.switch span{margin-right:16px;color:#d9d9d9}
+.meta{font-family:'IBM Plex Mono',monospace;font-weight:500}
+h1,h2,h3,.brand{font-family:var(--face);font-weight:800;letter-spacing:-.05em}
+.brand{font-size:21px}
+.hero{padding-block:4.7vw}
+.hero p,.mapNote,.intro,.entry small,#hint,#place,small{color:var(--shade)}
+.cover{background:none}
+.cover>.meta{display:none}
+.cover>svg{display:block;width:100%;margin:auto}
+.btn,.pin[aria-pressed=true],.entry[aria-pressed=true],.track[aria-pressed=true],#audition{color:var(--on);background:var(--blue)}
+.btn,.meetLink,.modes,.modes button,.desk,.pin,.ticket,.track,dialog,#fullMap{border-radius:var(--round)}
+.btn:hover:not(:disabled),.ticket .btn:hover{background:var(--blue);color:var(--on);filter:brightness(.91)}
+.desk,#fullMap,.pin[aria-pressed=false]{background:var(--panel)}
+.scheme{background:var(--paper)}
+.atlas [fill="#b3c6df"]{fill:var(--map);stroke:var(--shade)}
+.atlas [fill="#e1e9f4"]{fill:var(--fog);stroke:var(--shade)}
+.atlas [fill="#688ffe"]{fill:var(--accent);stroke:var(--blue)}
+.atlas [fill="#213f65"],.atlas [fill="#4a6486"]{fill:var(--ink)}
+.atlas [stroke="#fff"]{stroke:var(--panel)}
+.atlas [stroke="#1948c6"]{stroke:var(--blue)}
+.atlas [stroke="#cad6e5"]{stroke:var(--line)}
+[aria-pressed=true]:not(.pin,.entry,.track){color:var(--paper);background:var(--ink)}
+.switch button[aria-pressed=true]{color:#181818;background:#fff}
+.pin[aria-pressed=true] b{background:var(--accent);color:#111}
+.entry[aria-pressed=true] small,.entry[aria-pressed=true] b{color:var(--on)}
+#meet,#player,#error{background:var(--night)}
+#meet .meta{color:var(--accent)}
+.ticket .btn{background:var(--accent);color:#171717}
+#preview svg{background:var(--blue);color:var(--on)}
+#trace span,#bars span{background:var(--blue)}
+#trace span.past,#bars span.past{background:var(--orange)}
+[data-style="2"] h1{font-size:min(5.1vw,76px);letter-spacing:-.03em;line-height:1.13}
+[data-style="2"] h2{font-size:min(3.55vw,52px);letter-spacing:-.035em}
+[data-style="2"] h3{font-size:clamp(20px,1.9vw,29px);letter-spacing:-.025em}
+[data-style="2"] .brand{font-size:17px}
+[data-style="2"] em,[data-style="2"] .meta{color:var(--accent)}
+[data-style="2"] #original button{background:var(--night)}
+[data-style="2"] .pin.on{box-shadow:0 0 25px #bcfe5966}
+[data-style="3"] :is(h1,h2,h3,.brand){text-transform:uppercase;letter-spacing:-.03em;line-height:1.06}
+[data-style="3"] h1{font-size:min(7.7vw,114px)}
+[data-style="3"] .brand{font-size:25px}
+[data-style="3"] .block{border-top-width:3px}
+[data-style="3"] .meta{font-weight:600;letter-spacing:1px}
+[data-style="3"] .entry time{font:500 16px Oswald}
+@media(max-width:1100px){
+.brand{font-size:18px}nav{gap:14px}header .row{font-size:13px}
+aside{padding:18px}
+}
+@media(max-width:760px){
+html{scroll-padding-top:106px}
+.switch span{display:none}
+.switch button{padding:3px 7px;font-size:12px}
+.brand{font-size:16px}
+[data-style="2"] .brand{font-size:13px}
+[data-style="3"] .brand{font-size:18px}
+.hero{padding-block:36px}
+[data-style="2"] h1{font-size:10vw}
+[data-style="2"] h2{font-size:7vw}
+[data-style="3"] h1{font-size:15vw}
+.cover>svg{max-height:295px}
+#original form{color:var(--night)}
+}
+@media(max-width:370px){
+.brand svg{width:20px}
+.meetLink{font-size:11px}
+[data-style="2"] .brand{font-size:12px}
+}

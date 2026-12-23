@@ -1,0 +1,8 @@
+* text=auto
+*.dat binary
+*.ttf binary
+*.wav binary
+*.mp3 binary
+*.png binary
+*.gif binary
+*.html -text

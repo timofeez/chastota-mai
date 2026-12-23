@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Частота МАИ · Сравнение стилей</title>
+<style>
+/* FONTS */
+*{box-sizing:border-box}
+body{margin:0;background:#e6e5e2;font:16px/1.5 'Golos Text',sans-serif;color:#171818}
+a,button{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #e77350;outline-offset:3px}
+nav,main,footer{margin:auto;width:min(94%,1480px)}
+nav,.tabs,.bar,.brand,.mini,.row,.foot,.left,.refs,.player{display:flex;align-items:center;gap:14px}
+nav,.bar,.row,.foot{justify-content:space-between}
+nav{padding:24px 0}
+nav strong{font-size:21px;letter-spacing:-.7px}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button,.more{font-size:14px;font-weight:600;min-height:42px;padding:8px 15px;border-radius:22px}
+.tabs button[aria-pressed=true],.more{background:#1b1b1c;color:white}
+.tabs button:hover,.more:hover{background:#353638;color:white}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sheet{min-width:0;background:var(--bg);color:var(--fg);overflow:hidden}
+.a{--bg:#F4F7FF;--fg:#0B2546;--main:#124BD4;--cue:#FF602C;--face:'Manrope';--btn:#fff;--line:#bdccec;--radius:5px}
+.b{--bg:#0B1118;--fg:#F0F6F4;--main:#BCFE59;--cue:#70E3FF;--face:'Unbounded';--btn:#0b1118;--line:#36464a;--radius:38px}
+.c{--bg:#F6ECD6;--fg:#191915;--main:#DA3519;--cue:#D7AA42;--face:'Oswald';--btn:#fff;--line:#ae9e84;--radius:0px}
+.bar{margin:0 6%;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font:800 21px/1 var(--face);letter-spacing:-.05em;gap:9px}
+.brand svg{width:42px;height:40px}
+.b .brand{font-size:16px;font-weight:700}
+.c .brand,.c h1,.c h2,.c h3{text-transform:uppercase;letter-spacing:-.03em}
+.c .brand{font-size:24px}
+.c .bar{border-bottom:3px solid}
+.mini,.index,.tag,.spec,.kicker,.stamp,.audioTime{font:500 12px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase}
+.mini{gap:24px}
+.index,.kicker{color:var(--main)}
+.hero{padding:0 6%}
+.art svg{display:block;width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--face);font-weight:800;letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(48px,4.7vw,72px);margin-top:24px}
+.b h1{font-size:clamp(37px,3.55vw,55px);font-weight:700;line-height:1.15}
+.c h1{font-size:clamp(52px,5.1vw,80px);line-height:1}
+h1 em{font-style:normal;color:var(--main)}
+.b h1 em{color:var(--cue)}
+.art{padding:16px 0}
+.copy>p,.kicker,.player,.mini,.extra,.full .index,.full .more,.full .sheet:not(.selected){display:none}
+.foot{border-top:1px solid var(--line);margin:0 6%;padding:21px 0;font-weight:600;font-size:19px;letter-spacing:-.5px}
+.foot button{font-size:14px;background:var(--fg);color:var(--bg);padding:10px 16px}
+.specs{padding:0 6% 25px}
+.colors{display:flex;gap:6px;margin-bottom:16px}
+.colors div{flex:1;min-width:0}
+.colors b{display:block;height:37px;background:var(--paint);border:1px solid #8884}
+.colors code{font:500 clamp(10px,1vw,13px) 'IBM Plex Mono',monospace}
+.specs p{margin:14px 0 0;font-size:15px;max-width:62ch}
+.tag{opacity:.83;letter-spacing:-.03em}
+footer{padding:18px 0 32px;font-size:14px;color:#494b4e}
+.full{display:block}
+.full .bar,.full .foot,.full .extra{margin:0 5%}
+.full .mini,.full .player{display:flex}
+.full .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:4.5% 5%}
+.full .copy>p,.full .kicker,.full .extra{display:block}
+.full h1{font-size:clamp(63px,7vw,110px)}
+.full .b h1{font-size:clamp(46px,5.2vw,80px)}
+.full .c h1{font-size:clamp(70px,7.8vw,117px)}
+.full .copy p{font-size:clamp(16px,1.35vw,22px);max-width:42ch;margin:26px 0}
+.player{background:var(--main);color:var(--btn);border-radius:var(--radius);padding:15px 20px;font-weight:600}
+.player:hover{filter:brightness(.91)}
+.audioTime{margin-left:10px}
+.full .foot{font-size:32px;padding:32px 0 24px}
+.full .specs{padding:0 5% 4%;display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.full .specs p{margin-top:0;font-size:17px}
+.full .colors b{height:60px}
+.full .colors code{font-size:14px}
+.full .sample{border-block:1px solid var(--line);padding:3% 0;display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.sample h2{font-size:clamp(30px,3.3vw,54px);max-width:13ch;margin:20px 0}
+.sample h3{font-size:26px;margin:12px 0}
+.sample p{max-width:48ch}
+.signal{display:flex;gap:2px;align-items:center;height:54px;margin-bottom:10px}
+.signal i{display:block;flex:1;background:var(--main)}
+.signal i:nth-child(4n){background:var(--cue)}
+.stamp{display:inline-block;background:var(--main);color:var(--btn);border-radius:var(--radius);padding:6px 12px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-bottom:32px}
+.detail p{margin-top:12px}
+.refs{flex-wrap:wrap;margin:15px 0;gap:12px}
+.refs a{font-size:14px;text-underline-offset:4px}
+.mini a{text-decoration:none}
+.mini a:hover{text-decoration:underline}
+.mini span{color:var(--main)}
+.b .kicker,.b .index{color:var(--cue)}
+.b h1,.b h2,.b h3,.b .brand{letter-spacing:-.028em;word-spacing:.06em}
+.c h1{line-height:1.04;word-spacing:.04em}
+main:not(.full) .hero{flex:1}
+main:not(.full) .b h1{font-size:min(3.35vw,54px)}
+@media(max-width:940px){main:not(.full) .b h1{font-size:4.7vw}}
+@media(max-width:610px){main:not(.full) .b h1{font-size:10vw}}
+.full .b h2{font-size:clamp(25px,3vw,48px)}
+:not(.full)> .sheet .hero{display:flex;flex-direction:column}
+main:not(.full) .sheet{display:flex;flex-direction:column}
+main:not(.full) .art{margin-top:auto}
+main:not(.full) .copy{min-height:clamp(140px,12vw,185px)}
+@media(max-width:1120px){
+nav{align-items:flex-start;flex-direction:column;gap:10px}
+.brand{font-size:17px}.b .brand{font-size:14px}.brand svg{width:34px}
+.foot{font-size:17px}.foot button{padding:10px}
+.tag{font-size:10px}
+}
+@media(max-width:940px){
+main{grid-template-columns:1fr}
+main:not(.full) .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+main:not(.full) .copy{min-height:0}main:not(.full) .art{margin:0}
+main:not(.full) h1{margin-top:0}
+.specs .tag{font-size:12px}
+.full .hero,.full .specs,.detail,.full .sample{grid-template-columns:1fr;gap:24px}
+.full .hero{padding-block:32px}
+.full .art{max-width:620px;width:100%;margin:auto}
+.full .mini{display:none}.full .index{display:block}
+.full .copy>p{max-width:52ch}
+.full .sample{padding:28px 0}
+.full .foot{font-size:27px}
+.full .specs{padding-bottom:30px}
+}
+@media(max-width:610px){
+.tabs button{font-size:12px;padding:6px 8px;min-height:38px}
+.tabs{gap:2px}
+nav{padding:14px 0}
+nav strong{font-size:18px}
+main:not(.full) .hero{display:flex;flex-direction:column;align-items:stretch}
+main:not(.full) h1{margin-top:22px}
+h1,.full h1{font-size:13vw}
+.b h1,.full .b h1{font-size:9.55vw}
+.c h1,.full .c h1{font-size:14vw}
+.colors code,.full .colors code{font-size:11px}
+.foot{font-size:16px;flex-wrap:wrap}
+.full .specs p{font-size:16px}
+}
+</style>
+<nav><strong>Частота МАИ &nbsp; / &nbsp; Визуальный стиль</strong><div class="tabs">
+<button>Все три</button><button>01 Крыло</button><button>02 Эфир</button><button>03 Афиша</button>
+</div></nav>
+<main></main>
+<footer>Эскизы для выбора направления · Нажми «Подробнее», чтобы посмотреть шрифты, фрагмент архива и референсы. Знаки разработаны для студенческого клуба.</footer>
+<audio id="sound" src="data:audio/mpeg;base64,MP3DATA"></audio>
+<template id="assets"><div>LOGO0 ART0</div><div>LOGO1 ART1</div><div>LOGO2 ART2</div></template>
+<script>
+const themes=[
+ ['Аэродинамика','Manrope 800','Крыло из трёх полос напоминает одновременно авиационную маркировку и шкалу уровня звука. Оранжевая точка обозначает запись.',
+ 'Профиль крыла повторяется с разной амплитудой. На карте корпус выделяется синим, а оранжевая метка показывает, что звучит. В архиве оставляем шкалу времени и много свободного места.',
+ 'Лучше всего связывает музыку с инженерной культурой МАИ. Чтобы сайт не казался официальным, сохраняем разговорные заголовки и истории от первого лица.',
+ [['Айдентика МАИ','https://mai.ru/press/brand/'],['NASA · The Worm','https://standardsmanual.com/products/the-worm'],['OP–1 field','https://teenage.engineering/store/op-1-field']],
+ 'У МАИ изучаем сочетание знака и названия, у NASA — узнаваемый силуэт на разных носителях. У OP–1 field — цветовое разделение функций.'],
+ ['Ночной эфир','Unbounded 700','В центре знака — мачта радиостанции. Две пары дуг читаются как расходящийся сигнал и как скобки вокруг звукового импульса.',
+ 'Места на карте становятся источниками сигнала. Включённый корпус получает яркое кольцо и номер. У архива — вид ночной радиопрограммы с плеером и временем выхода.',
+ 'Сильнее всего приглашает поиграть со звуком. Для чтения историй ограничим яркие цвета элементами управления и оставим спокойный светлый текст.',
+ [['Radio Garden','https://radio.garden/'],['Ableton Push','https://www.ableton.com/en/push/']],
+ 'У Radio Garden интересен выбор звука через место. У Push — различие между активной и выключенной кнопкой на тёмном фоне.'],
+ ['Клубная афиша','Oswald 700','«Ч» и восклицательный знак образуют короткую подпись клуба. Её можно перенести на стикер, обложку трека или плакат встречи.',
+ 'Самолёт проходит через бороздки пластинки. На карте работают крупные номера и штампы, в архиве — выразительные заголовки. Каждая встреча получает собственную афишу.',
+ 'Лучше всего подходит для набора участников и печатных материалов. На карте важно убрать декоративные диагонали, а прописные буквы оставить только в коротких заголовках.',
+ [['Родченко · Добролёт','https://www.moma.org/collection/works/7269'],['Мюллер-Брокманн · Концертная афиша','https://www.moma.org/collection/works/6239']],
+ 'У Родченко смотрим на авиационную тему и диагональ, у Мюллера-Брокманна — на ритм геометрических форм и типографики.']
+];
+const main=document.querySelector('main'),sound=document.getElementById('sound');
+const tabs=[...document.querySelectorAll('.tabs button')];
+themes.forEach(([name,font,mark,logic,risk,refs,observations],i)=>{
+ const [logo,art]=document.getElementById('assets').content.children[i].children;
+ const item=document.createElement('section');
+ item.className='sheet '+'abc'[i];
+ item.innerHTML=`<div class="bar"><div class="brand">${logo.outerHTML}Частота МАИ</div><div class="mini"><a href="#archive${i}">Бортовой самописец ↓</a><span>Встречи в 19:30</span></div><span class="index">0${i+1} / 03</span></div>
+ <div class="hero"><div class="copy"><div class="kicker">Студенческая лаборатория звука</div>
+ <h1>Как звучит<br>твой МАИ<em>?</em></h1>
+ <p>Записываем звуки кампуса и превращаем их в музыку. Выбери два места на карте МАИ и собери свой первый ритм.</p>
+ <button class="player"><span>▶ &nbsp; Послушать микс</span><span class="audioTime">00:10</span></button></div><div class="art">${art.outerHTML}</div></div>
+ <div class="extra sample" id="archive${i}"><div><div class="stamp">17:42 · Корпус 1</div><h2>Бортовой самописец</h2><div class="spec">01 / Лаборатория · Демозвук</div></div>
+ <div><div class="signal" aria-hidden="true"></div><h3>До щелчка</h3><p>Щёлк. Лампочка загорелась. Из-за стены почти сразу ответили три клавиши.</p></div></div>
+ <div class="foot"><span>0${i+1} &nbsp; ${name}</span><button class="more">Подробнее ↗</button></div>
+ <div class="specs"><div><div class="colors"></div><div class="tag">${font} &nbsp; / &nbsp; Golos Text 400</div></div><p>${mark}</p></div>
+ <div class="extra"><div class="detail"><div><div class="spec">Как применить</div><p>${logic}</p><p>${risk}</p></div><div><div class="spec">Визуальные референсы ↗</div><div class="refs">${refs.map(([n,u])=>'<a target="_blank" rel="noopener" href="'+u+'">'+n+' ↗</a>').join('')}</div><p>${observations}</p><p>Заголовки — ${font}. Текст — Golos Text. Номера записей и время — IBM Plex Mono.</p></div></div></div>`;
+ main.append(item);
+ const colors=['bg','fg','main','cue'].map(k=>getComputedStyle(item).getPropertyValue('--'+k).trim());
+ item.querySelector('.colors').innerHTML=colors.map(c=>'<div><b style="--paint:'+c+'"></b><code>'+c+'</code></div>').join('');
+ item.querySelector('.signal').innerHTML=Array.from({length:84},(_,j)=>'<i style="height:'+(5+90*Math.exp(-((j-15)**2)/9)+50*Math.exp(-((j-62)**2)/5)+40*Math.exp(-((j-68)**2)/6))+'%"></i>').join('');
+ item.querySelector('.more').onclick=()=>tabs[i+1].click();
+ item.querySelector('.player').onclick=()=>sound.paused?sound.play():sound.pause();
+});
+function audioState(){document.querySelectorAll('.player span:first-child').forEach(el=>el.textContent=sound.paused?'▶  Послушать микс':'Ⅱ  Пауза')}
+sound.onplay=sound.onpause=audioState;
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+ sound.pause();sound.currentTime=0;
+ main.classList.toggle('full',i>0);
+ tabs.forEach(b=>b.setAttribute('aria-pressed',b===tab));
+ [...main.children].forEach((el,k)=>el.classList.toggle('selected',k+1===i));
+ window.scrollTo(0,0);
+});
+tabs[0].click();
+</script>
+<!-- OFL -->
+</html>
