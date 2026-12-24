@@ -365,16 +365,26 @@ aside .row{gap:8px}
 /* Сценарий знакомства с лабораторией и программа встречи */
 .skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:12px;background:white;color:#191a19;transform:translateY(-200%)}
 .skip-link:focus{transform:translateY(0)}
-.lab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-top:48px;padding-bottom:48px;border-block:1px solid var(--line)}
-.lab>div{grid-column:span 5}
-.lab h2{margin:12px 0 16px;font:700 clamp(32px,3.8vw,56px)/1.04 Arial,sans-serif;letter-spacing:-.05em}
-.lab p{max-width:51ch;margin:0;color:#505050;line-height:1.55}
-.lab-route{grid-column:7/-1;list-style:none;padding:0;margin:0;counter-reset:lab}
-.lab-route li{position:relative;counter-increment:lab;padding:14px 0 14px 42px;border-bottom:1px solid var(--line)}
-.lab-route li:first-child{padding-top:0}
-.lab-route li::before{content:counter(lab, decimal-leading-zero);position:absolute;left:0;font:14px/26px 'IBM Plex Mono',monospace}
-.lab-route a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.lab-route p{margin-top:4px}
+.quick-mix{margin:8px 0 12px;border-top:1px solid var(--line);padding-top:14px}
+#quick-title{font-size:15px;line-height:1.4;margin-bottom:12px}
+.quick-sounds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.quick-sounds button{font-size:clamp(14px,1.12vw,17px);border:1px solid var(--ink);border-radius:4px;min-height:46px}
+.quick-sounds button[aria-pressed=false]:hover{background:var(--fog);text-decoration:none}
+.quick-sounds button[aria-pressed=true]{box-shadow:inset 0 -4px 0 #929692}
+.lab{padding-block:clamp(36px,4.4vw,70px);border-top:1px solid var(--ink)}
+.lab h2{margin:12px 0 32px;font:700 clamp(38px,4.2vw,64px)/1.04 Arial,sans-serif;letter-spacing:-.055em}
+.lab-route{list-style:none;padding:0;margin:0;counter-reset:lab}
+.lab-route li{display:grid;grid-template-columns:5% 42% 1fr;align-items:baseline;gap:12px;counter-increment:lab;padding:17px 0}
+.lab-route li::before{content:counter(lab, decimal-leading-zero);font:700 clamp(16px,1.5vw,22px)/1.3 'IBM Plex Mono',monospace}
+.lab-route h3,.lab-route p{margin:0;font:clamp(18px,1.55vw,23px)/1.3 Arial,sans-serif;letter-spacing:-.018em}
+.lab-route h3{color:#555}
+.lab-route p{font-weight:700}
+.lab-actions{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.lab-actions a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.first-visit{margin:25px 0 0;padding-top:16px;border-top:1px solid #666}
+.first-visit p{font-size:17px;margin:0 0 10px}
+.first-visit b{color:#fff}
+.ticket .btn{margin-top:16px}
 .workshop{margin-top:32px}
 .workshop h3{margin:0 0 12px;font:700 22px/1.2 Arial,sans-serif}
 .workshop ol{max-width:58ch;list-style:none;padding:0;margin:0}
@@ -382,8 +392,26 @@ aside .row{gap:8px}
 .workshop li>span{font:14px/1.55 'IBM Plex Mono',monospace;color:#ddd}
 .workshop li p{margin:0}
 @media(max-width:760px){
-  .lab{grid-template-columns:1fr;padding-block:32px}
-  .lab>div,.lab-route{grid-column:1}
+  .lab h2{font-size:clamp(32px,8.6vw,48px);margin-bottom:20px}
+  .lab-route li{grid-template-columns:32px minmax(0,1fr);gap:6px 8px;padding:14px 0}
+  .lab-route p{grid-column:2;font-size:17px;line-height:1.4}
+  .lab-actions{gap:4px 20px;margin-top:12px;padding-top:10px}
+  .quick-mix{margin-block:4px}
+  #quick-title{font-size:14px}
+  .quick-sounds{grid-template-columns:1fr 1.36fr 1fr 1fr 1.1fr;gap:4px}
+  .quick-sounds button{font-size:clamp(11px,3.3vw,15px)}
+  .meetLink{white-space:nowrap;min-height:44px;align-items:center}
+  .hero{gap:16px;padding-block:22px}
+  .event>div:first-child{display:contents}
+  .event>div:first-child>*{grid-column:1/-1}
+  .event .workshop{order:1;margin-top:0}
+  .event{gap:20px}
+  .event h2{margin-top:0;font-size:9.6vw}
+  .event p{margin:0}
+  .first-visit p{margin:0 0 10px}
+  .ticket h3{margin-top:16px}
+  .ticket{padding-bottom:0}
+  #wave{max-height:clamp(95px,17svh,155px)}
 }
 
 .field-notes{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
@@ -402,6 +430,29 @@ aside .row{gap:8px}
 .field-note-body p{margin:0 0 12px;line-height:1.55}
 .field-note audio{display:block;width:100%;margin-top:8px}
 @media(max-width:850px){.field-notes-grid{grid-template-columns:1fr}}
+
+@media(min-width:761px) and (max-width:1000px){
+  .quick-sounds{grid-template-columns:1fr 1.3fr 1fr 1fr 1.08fr}
+  .quick-sounds button{font-size:13px}
+}
+@media(max-width:370px){
+  .brand{font-size:16px;gap:3px}
+  .brand svg{width:24px}
+  .meetLink{font-size:12px}
+  .quick-sounds button{font-size:12px}
+  .cover .row:last-child{gap:4px}
+  #preview{font-size:13px;gap:6px}
+  .cover .row:last-child .meta{white-space:nowrap;letter-spacing:0}
+}
+
+#start .start-title{font:inherit}
+@media(max-width:760px) and (max-height:740px){
+  .hero{padding-block:16px;gap:12px}
+  .hero h1{margin-block:12px}
+  .hero p{margin-bottom:14px}
+  #wave{max-height:12svh}
+  .quick-mix{padding-top:10px}
+}
 </style></head>
 <body id="top" data-look="1"><a class="skip-link" href="#content">К содержанию</a>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -412,7 +463,7 @@ aside .row{gap:8px}
 </svg>
 <header><div class="wrap row">
 <a href="#top" class="brand"><svg><use href="#logo"/></svg>Частота МАИ</a>
-<nav id="links"><a href="#lab">О лаборатории</a><a href="#map">Карта звуков</a><a href="#archive">Бортовой самописец</a></nav>
+<nav id="links"><a href="#lab">О кружке</a><a href="#map">Карта звуков</a><a href="#archive">Бортовой самописец</a></nav>
 <a class="meetLink" href="#meet">Встречи в 19:30 <span>↗</span></a>
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню">☰</button>
 </div></header>
@@ -421,26 +472,40 @@ aside .row{gap:8px}
 <div>
 <div class="meta"><i></i> Студенческая лаборатория звука</div>
 <h1>Как звучит<br>твой МАИ<em>?</em></h1>
-<p>Записываем звуки Московского авиационного института и превращаем их в музыку. Попробуй собрать свой первый трек прямо на карте кампуса.</p>
-<a class="btn" href="#map" id="start">Услышать МАИ <span>↓</span></a>
+<p>В кружке «Частота МАИ» мы записываем звуки кампуса на телефон и собираем из них треки. Попробуй смешать шаги и шорох бумаги.</p>
+<a class="btn" href="#map" id="start"><span class="start-title">Услышать МАИ</span> <span>↓</span></a>
 </div>
 <div class="cover">
 <div class="meta row"><span>FIG. 01 &nbsp; / &nbsp; Сигнал</span><span>96 BPM</span></div>
 <svg id="wave" viewBox="0 0 600 325" role="img" aria-label="Объёмная сетка звуковой волны"></svg>
-<div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать микс</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
+<div class="quick-mix" role="group" aria-labelledby="quick-title">
+  <div id="quick-title">Нажимай на звуки, чтобы собрать свой микс.</div>
+  <div class="quick-sounds">
+    <button type="button" data-quick data-point="0">Реле</button>
+    <button type="button" data-quick data-point="1">Клавиши</button>
+    <button type="button" data-quick data-point="2">Шаги</button>
+    <button type="button" data-quick data-point="3">Дверь</button>
+    <button type="button" data-quick data-point="4">Бумага</button>
+  </div>
+</div>
+<div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать пример</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
 </div>
 </section>
 <section id="lab" class="wrap lab" aria-labelledby="lab-title">
-  <div>
-    <div class="meta">О лаборатории</div>
-    <h2 id="lab-title">От щелчка до общего ритма</h2>
-    <p>«Частота МАИ» — концепция студенческого кружка для тех, кому любопытно, как из повседневных звуков получается музыка. На сайте можно за пару минут попробовать работу лаборатории.</p>
-  </div>
+  <div class="meta">О кружке</div>
+  <h2 id="lab-title">Что мы делаем на занятиях?</h2>
   <ol class="lab-route">
-    <li><a href="#map" id="route-listen">Послушать место</a><p>Выбери одну из пяти точек. В карточке можно услышать демозвук. Для реле и клавиш есть связанные истории.</p></li>
-    <li><a href="#map" id="route-mix">Собрать микс</a><p>В режиме «Музыка» включай любые точки по очереди. Нажми на ту же точку, чтобы снять дорожку.</p></li>
-    <li><a href="#meet">Посмотреть встречу</a><p>Узнай, как проходит занятие и что пригодится в первый раз.</p></li>
+    <li><h3>Где ищем звуки?</h3><p>В лаборатории слушаем щелчки реле, на лестнице ловим эхо шагов, в аудитории записываем шорох бумаги.</p></li>
+    <li><h3>Как записываем?</h3><p>Делаем несколько записей на телефон. Сравниваем, как одни и те же шаги звучат вблизи и этажом ниже.</p></li>
+    <li><h3>Как собираем ритм?</h3><p>Ставим шаги на повтор и добавляем стук клавиш. Пробуем попасть между шагами, а потом точно в такт.</p></li>
+    <li><h3>Что получится за час?</h3><p>В паре соберёшь трек из двух записей. Послушаем работы друг друга и попробуем угадать, что звучит в каждой.</p></li>
+    <li><h3>Можно прийти без опыта?</h3><p>Да. Приходи один или с другом. Покажем, как сделать первую запись. С собой нужны телефон и наушники.</p></li>
   </ol>
+  <div class="lab-actions">
+    <a href="#map" id="route-listen">Послушать звуки</a>
+    <a href="#map" id="route-mix">Собрать микс</a>
+    <a href="#meet">Программа встречи в 19:30 <span aria-hidden="true">↓</span></a>
+  </div>
 </section>
 <section class="wrap block" id="map">
 <div class="sectionHead">
@@ -448,7 +513,7 @@ aside .row{gap:8px}
 <div class="modes" role="group" aria-label="Режим карты">
 <button id="campus" aria-pressed="true">Звуки кампуса</button><button id="music" aria-pressed="false">Музыка</button>
 </div></div>
-<p id="hint"></p>
+<p id="hint" aria-live="polite"></p>
 <div class="desk">
 <div class="scheme">
 <div class="atlas">
@@ -586,18 +651,21 @@ aside .row{gap:8px}
 </section>
 <section id="meet"><div class="wrap event">
 <div><div class="meta">03 &nbsp; / &nbsp; Встречи в 19:30</div><h2>Механический бит</h2><svg id="beat" viewBox="0 0 700 126" aria-hidden="true"></svg>
-<p>За час превратим звуки двух обычных предметов в общий ритм. В парах запишем звуки на телефон, выберем фрагменты и соберём из них петлю.</p>
+<p>За час соберём первый трек из двух звуков. Пока один записывает, второй звенит ключами или мнёт бумагу. Потом меняемся.</p>
 <div class="workshop">
-<h3>Как пройдёт занятие</h3>
-<ol>
-  <li><span>15 мин</span><p><strong>Запишем материал.</strong> В парах найдём два звучащих предмета и сделаем короткие дубли.</p></li>
-  <li><span>30 мин</span><p><strong>Соберём петлю.</strong> Выберем самые выразительные фрагменты и послушаем, как они сочетаются.</p></li>
-  <li><span>15 мин</span><p><strong>Послушаем работы.</strong> Покажем друг другу петли и обсудим, какие детали исходного звука сохранились.</p></li>
-</ol>
-<p><strong>Что взять.</strong> Телефон и наушники. Можно прийти одному, опыт работы со звуком не нужен.</p>
+  <h3>Как пройдёт занятие</h3>
+  <ol>
+    <li><span>15 мин</span><p><strong>Запишем звуки.</strong> Найдём два предмета, например ключи и лист бумаги. Запишем каждый несколько раз.</p></li>
+    <li><span>30 мин</span><p><strong>Соберём ритм.</strong> Уберём лишние паузы и включим фрагменты на повтор. Попробуем сдвинуть один звук относительно другого.</p></li>
+    <li><span>15 мин</span><p><strong>Сравним работы.</strong> Сначала послушаем готовые треки, потом исходные записи. Обсудим, какие звуки легко узнать.</p></li>
+  </ol>
 </div></div>
 <div class="ticket"><div class="meta">Учебный пример</div>
 <h3>19 марта 2027</h3><strong>19:30–20:30</strong><p>Кампус МАИ · Место сбора уточняется</p>
+<div class="first-visit">
+  <p><b>Что взять с собой?</b> Телефон и наушники.</p>
+  <p><b>Можно прийти одному?</b> Да, мы поможем найти пару. Музыкальный опыт не нужен.</p>
+</div>
 <button class="btn" id="join">Записаться на встречу <span>↗</span></button></div>
 </div></section>
 </main>
@@ -729,15 +797,19 @@ async function play(kind) {
 
 function render() {
   const count = active.size;
+  const startTitle = $('start').querySelector('.start-title');
+  if (startTitle) startTitle.textContent = current === 'mix' ? 'Открыть микшер' : 'Услышать МАИ';
   $('campus').setAttribute('aria-pressed',!music);
   $('music').setAttribute('aria-pressed',music);
   $('detail').hidden = music;
   $('mix').hidden = !music;
-  $('hint').textContent = music ? 'Включай точки, чтобы собрать ритм. Нажми ещё раз, чтобы убрать звук.' :
-    'Выбери место на карте и нажми «Слушать», чтобы услышать запись.';
+  $('hint').textContent = music ? 'Включай несколько точек сразу. Ещё одно нажатие на точку уберёт её из микса.' :
+    'Выбери точку и нажми «Слушать». Чтобы соединить звуки, перейди в режим «Музыка».';
   document.querySelectorAll('[data-point]').forEach(el=>{
     const i = Number(el.dataset.point);
-    const pressed = music ? active.has(i) : selected === i;
+    const pressed = el.hasAttribute('data-quick')
+      ? current === 'mix' && active.has(i)
+      : (music ? active.has(i) : selected === i);
     el.setAttribute('aria-pressed',pressed);
     el.classList.toggle('on',pressed && (current === 'mix' || current === 'campus'));
     if(el.classList.contains('pin')) el.setAttribute('aria-label','0'+(i+1)+' '+places[i].room);
@@ -763,7 +835,7 @@ function render() {
     ((count===1?'Звучит ':'Звучат ') + count + ' из ' + places.length) : 'Микс на паузе';
   $('pause').disabled = $('reset').disabled = !count;
   $('pause').textContent = current==='mix' ? 'Пауза' : count ? 'Продолжить' : 'Пауза';
-  $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить микс' : 'Послушать микс';
+  $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить пример' : 'Послушать пример';
   updatePlayer();
   $('player').querySelector('span').textContent = current==='mix' ? 'Микс · '+count+' из '+places.length :
     current==='archive' ? places[entry].name : current==='campus' ? point.name : 'Демомикс';
@@ -780,7 +852,7 @@ function reset() {
 }
 $('campus').onclick=()=>{if(music) mode(false)};
 $('music').onclick=()=>{if(!music) mode(true)};
-$('start').onclick=()=>mode(false);
+$('start').onclick=()=>{if(current !== 'mix') mode(false)};
 $('back').onclick=()=>{selected=entry;mode(false)};
 $('fullMap').onclick=()=>$('original').showModal();
 $('storyLink').onclick=()=>{entry=selected;stop()};
@@ -796,6 +868,11 @@ $('reset').onclick=reset;
 $('player').querySelector('button').onclick=()=>current==='mix'?reset():stop();
 document.querySelectorAll('[data-point]').forEach(el=>{
   el.onclick=()=>{
+    if (el.hasAttribute('data-quick') && current !== 'mix') {
+      music = true;
+      active.clear();
+      offset = 0;
+    }
     selected=Number(el.dataset.point);
     if (!music) return stop();
     if (active.has(selected)) active.delete(selected);
@@ -874,7 +951,7 @@ for(let i=0;i<165;i++){
 }
 $('beat').innerHTML=stripes;
 </script><script>document.getElementById('route-listen').addEventListener('click', () => mode(false));
-document.getElementById('route-mix').addEventListener('click', () => mode(true));
+document.getElementById('route-mix').addEventListener('click', () => $('music').click());
 const fieldClips = [...document.querySelectorAll('.field-note audio')];
 for (const clip of fieldClips) {
   clip.addEventListener('play', () => {

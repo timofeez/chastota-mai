@@ -109,15 +109,19 @@ async function play(kind) {
 
 function render() {
   const count = active.size;
+  const startTitle = $('start').querySelector('.start-title');
+  if (startTitle) startTitle.textContent = current === 'mix' ? 'Открыть микшер' : 'Услышать МАИ';
   $('campus').setAttribute('aria-pressed',!music);
   $('music').setAttribute('aria-pressed',music);
   $('detail').hidden = music;
   $('mix').hidden = !music;
-  $('hint').textContent = music ? 'Включай точки, чтобы собрать ритм. Нажми ещё раз, чтобы убрать звук.' :
-    'Выбери место на карте и нажми «Слушать», чтобы услышать запись.';
+  $('hint').textContent = music ? 'Включай несколько точек сразу. Ещё одно нажатие на точку уберёт её из микса.' :
+    'Выбери точку и нажми «Слушать». Чтобы соединить звуки, перейди в режим «Музыка».';
   document.querySelectorAll('[data-point]').forEach(el=>{
     const i = Number(el.dataset.point);
-    const pressed = music ? active.has(i) : selected === i;
+    const pressed = el.hasAttribute('data-quick')
+      ? current === 'mix' && active.has(i)
+      : (music ? active.has(i) : selected === i);
     el.setAttribute('aria-pressed',pressed);
     el.classList.toggle('on',pressed && current === 'mix');
     if(el.classList.contains('pin')) el.setAttribute('aria-label','0'+(i+1)+' '+places[i].room);
@@ -143,7 +147,7 @@ function render() {
     ((count===1?'Звучит ':'Звучат ') + count + ' из ' + places.length) : 'Микс на паузе';
   $('pause').disabled = $('reset').disabled = !count;
   $('pause').textContent = current==='mix' ? 'Пауза' : count ? 'Продолжить' : 'Пауза';
-  $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить микс' : 'Послушать микс';
+  $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить пример' : 'Послушать пример';
   updatePlayer();
   $('player').querySelector('span').textContent = current==='mix' ? 'Микс · '+count+' из '+places.length :
     current==='archive' ? places[entry].name : current==='campus' ? point.name : 'Демомикс';
@@ -160,7 +164,7 @@ function reset() {
 }
 $('campus').onclick=()=>{if(music) mode(false)};
 $('music').onclick=()=>{if(!music) mode(true)};
-$('start').onclick=()=>mode(false);
+$('start').onclick=()=>{if(current !== 'mix') mode(false)};
 $('back').onclick=()=>{selected=entry;mode(false)};
 $('fullMap').onclick=()=>$('original').showModal();
 $('storyLink').onclick=()=>{entry=selected;stop()};
@@ -176,6 +180,11 @@ $('reset').onclick=reset;
 $('player').querySelector('button').onclick=()=>current==='mix'?reset():stop();
 document.querySelectorAll('[data-point]').forEach(el=>{
   el.onclick=()=>{
+    if (el.hasAttribute('data-quick') && current !== 'mix') {
+      music = true;
+      active.clear();
+      offset = 0;
+    }
     selected=Number(el.dataset.point);
     if (!music) return stop();
     if (active.has(selected)) active.delete(selected);

@@ -272,13 +272,13 @@ html{scroll-padding-top:64px}
 <div>
 <div class="meta"><i></i> Студенческая лаборатория звука</div>
 <h1>Как звучит<br>твой МАИ<em>?</em></h1>
-<p>Записываем звуки Московского авиационного института и превращаем их в музыку. Попробуй собрать свой первый трек прямо на карте кампуса.</p>
-<a class="btn" href="#map" id="start">Услышать МАИ <span>↓</span></a>
+<p>В кружке «Частота МАИ» мы записываем звуки кампуса на телефон и собираем из них треки. Попробуй смешать шаги и шорох бумаги.</p>
+<a class="btn" href="#map" id="start"><span class="start-title">Услышать МАИ</span> <span>↓</span></a>
 </div>
 <div class="cover">
 <div class="meta row"><span>FIG. 01 &nbsp; / &nbsp; Сигнал</span><span>96 BPM</span></div>
 <svg id="wave" viewBox="0 0 600 325" role="img" aria-label="Объёмная сетка звуковой волны"></svg>
-<div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать микс</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
+<div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать пример</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
 </div>
 </section>
 <section class="wrap block" id="map">
@@ -287,7 +287,7 @@ html{scroll-padding-top:64px}
 <div class="modes" role="group" aria-label="Режим карты">
 <button id="campus" aria-pressed="true">Звуки кампуса</button><button id="music" aria-pressed="false">Музыка</button>
 </div></div>
-<p id="hint"></p>
+<p id="hint" aria-live="polite"></p>
 <div class="desk">
 <div class="scheme">
 <div class="atlas">
@@ -376,7 +376,7 @@ html{scroll-padding-top:64px}
 </article></div></section>
 <section id="meet"><div class="wrap event">
 <div><div class="meta">03 &nbsp; / &nbsp; Встречи в 19:30</div><h2>Механический бит</h2><svg id="beat" viewBox="0 0 700 126" aria-hidden="true"></svg>
-<p>За час превратим звуки двух обычных предметов в общий ритм. В парах запишем звуки на телефон, выберем фрагменты и соберём из них петлю.</p>
+<p>За час соберём первый трек из двух звуков. Пока один записывает, второй звенит ключами или мнёт бумагу. Потом меняемся.</p>
 <p>Возьми телефон и наушники. Можно прийти одному, без музыкальной подготовки.</p></div>
 <div class="ticket"><div class="meta">Учебный пример</div>
 <h3>19 марта 2027</h3><strong>19:30–20:30 · Кампус МАИ</strong><p>Место сбора уточняется</p>
@@ -508,15 +508,19 @@ async function play(kind) {
 
 function render() {
   const count = active.size;
+  const startTitle = $('start').querySelector('.start-title');
+  if (startTitle) startTitle.textContent = current === 'mix' ? 'Открыть микшер' : 'Услышать МАИ';
   $('campus').setAttribute('aria-pressed',!music);
   $('music').setAttribute('aria-pressed',music);
   $('detail').hidden = music;
   $('mix').hidden = !music;
-  $('hint').textContent = music ? 'Включай точки, чтобы собрать ритм. Нажми ещё раз, чтобы убрать звук.' :
-    'Выбери место на карте и нажми «Слушать», чтобы услышать запись.';
+  $('hint').textContent = music ? 'Включай несколько точек сразу. Ещё одно нажатие на точку уберёт её из микса.' :
+    'Выбери точку и нажми «Слушать». Чтобы соединить звуки, перейди в режим «Музыка».';
   document.querySelectorAll('[data-point]').forEach(el=>{
     const i = Number(el.dataset.point);
-    const pressed = music ? active.has(i) : selected === i;
+    const pressed = el.hasAttribute('data-quick')
+      ? current === 'mix' && active.has(i)
+      : (music ? active.has(i) : selected === i);
     el.setAttribute('aria-pressed',pressed);
     el.classList.toggle('on',pressed && current === 'mix');
     if(el.classList.contains('pin')) el.setAttribute('aria-label','0'+(i+1)+' '+places[i].room);
@@ -542,7 +546,7 @@ function render() {
     ((count===1?'Звучит ':'Звучат ') + count + ' из ' + places.length) : 'Микс на паузе';
   $('pause').disabled = $('reset').disabled = !count;
   $('pause').textContent = current==='mix' ? 'Пауза' : count ? 'Продолжить' : 'Пауза';
-  $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить микс' : 'Послушать микс';
+  $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить пример' : 'Послушать пример';
   updatePlayer();
   $('player').querySelector('span').textContent = current==='mix' ? 'Микс · '+count+' из '+places.length :
     current==='archive' ? places[entry].name : current==='campus' ? point.name : 'Демомикс';
@@ -559,7 +563,7 @@ function reset() {
 }
 $('campus').onclick=()=>{if(music) mode(false)};
 $('music').onclick=()=>{if(!music) mode(true)};
-$('start').onclick=()=>mode(false);
+$('start').onclick=()=>{if(current !== 'mix') mode(false)};
 $('back').onclick=()=>{selected=entry;mode(false)};
 $('fullMap').onclick=()=>$('original').showModal();
 $('storyLink').onclick=()=>{entry=selected;stop()};
@@ -575,6 +579,11 @@ $('reset').onclick=reset;
 $('player').querySelector('button').onclick=()=>current==='mix'?reset():stop();
 document.querySelectorAll('[data-point]').forEach(el=>{
   el.onclick=()=>{
+    if (el.hasAttribute('data-quick') && current !== 'mix') {
+      music = true;
+      active.clear();
+      offset = 0;
+    }
     selected=Number(el.dataset.point);
     if (!music) return stop();
     if (active.has(selected)) active.delete(selected);

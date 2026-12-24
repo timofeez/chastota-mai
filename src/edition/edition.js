@@ -1,5 +1,5 @@
 document.getElementById('route-listen').addEventListener('click', () => mode(false));
-document.getElementById('route-mix').addEventListener('click', () => mode(true));
+document.getElementById('route-mix').addEventListener('click', () => $('music').click());
 const fieldClips = [...document.querySelectorAll('.field-note audio')];
 for (const clip of fieldClips) {
   clip.addEventListener('play', () => {

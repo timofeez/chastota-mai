@@ -14,6 +14,7 @@ html = html.replace('<strong>19:30–20:30 · Кампус МАИ</strong><p>М�
 html = html.replace('<b>↗</b></button>', '<b aria-hidden="true">→</b></button>')
 html = html.replace("pressed && current === 'mix'", "pressed && (current === 'mix' || current === 'campus')")
 for name, anchor in (
+    ('quick', '<div class="row"><button id="preview">'),
     ('route', '<section class="wrap block" id="map">'),
     ('workshop', '<p>Возьми телефон и наушники. Можно прийти одному, без музыкальной подготовки.</p>'),
 ):
@@ -21,7 +22,12 @@ for name, anchor in (
     assert anchor in html, f'Не найдено место для блока {name}'
     html = html.replace(anchor, fragment if name == 'workshop' else fragment + '\n' + anchor, 1)
 html = html.replace('data-look="1">', 'data-look="1"><a class="skip-link" href="#content">К содержанию</a>')
-html = html.replace('<a href="#about">О лаборатории</a>', '<a href="#lab">О лаборатории</a>')
+html = html.replace('<a href="#about">О лаборатории</a>', '<a href="#lab">О кружке</a>')
+html = html.replace('<button class="btn" id="join">', """<div class="first-visit">
+  <p><b>Что взять с собой?</b> Телефон и наушники.</p>
+  <p><b>Можно прийти одному?</b> Да, мы поможем найти пару. Музыкальный опыт не нужен.</p>
+</div>
+<button class="btn" id="join">""", 1)
 html = html.replace('<main>', '<main id="content">')
 html = html.replace('<title>', '<meta name="description" content="Студенческая лаборатория звука МАИ. Послушайте звуки кампуса, соберите микс и узнайте, как проходит первая встреча."><title>')
 html = html.replace('Один день в МАИ. Две записи и истории, которые за ними стоят.',
