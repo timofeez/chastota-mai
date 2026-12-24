@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Частота МАИ — лаборатория звука</title>
+<meta name="description" content="Студенческая лаборатория звука МАИ. Послушайте звуки кампуса, соберите микс и узнайте, как проходит первая встреча."><title>Частота МАИ — лаборатория звука</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#0c2143;--line:#b6c4d6;--paper:#f7f8f6;--fog:#e1e9f4;--blue:#164bc8;--orange:#ff5428}
 html{scroll-padding-top:82px}
@@ -353,8 +353,32 @@ aside .row{gap:8px}
   .ticket strong{font-size:8vw}
   .ticket .btn{font-size:16px}
 }
+
+/* Сценарий знакомства с лабораторией и программа встречи */
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:12px;background:white;color:#191a19;transform:translateY(-200%)}
+.skip-link:focus{transform:translateY(0)}
+.lab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-top:48px;padding-bottom:48px;border-block:1px solid var(--line)}
+.lab>div{grid-column:span 5}
+.lab h2{margin:12px 0 16px;font:700 clamp(32px,3.8vw,56px)/1.04 Arial,sans-serif;letter-spacing:-.05em}
+.lab p{max-width:51ch;margin:0;color:#505050;line-height:1.55}
+.lab-route{grid-column:7/-1;list-style:none;padding:0;margin:0;counter-reset:lab}
+.lab-route li{position:relative;counter-increment:lab;padding:14px 0 14px 42px;border-bottom:1px solid var(--line)}
+.lab-route li:first-child{padding-top:0}
+.lab-route li::before{content:counter(lab, decimal-leading-zero);position:absolute;left:0;font:14px/26px 'IBM Plex Mono',monospace}
+.lab-route a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.lab-route p{margin-top:4px}
+.workshop{margin-top:32px}
+.workshop h3{margin:0 0 12px;font:700 22px/1.2 Arial,sans-serif}
+.workshop ol{max-width:58ch;list-style:none;padding:0;margin:0}
+.workshop li{display:grid;grid-template-columns:65px 1fr;gap:12px;padding:12px 0;border-top:1px solid #666}
+.workshop li>span{font:14px/1.55 'IBM Plex Mono',monospace;color:#ddd}
+.workshop li p{margin:0}
+@media(max-width:760px){
+  .lab{grid-template-columns:1fr;padding-block:32px}
+  .lab>div,.lab-route{grid-column:1}
+}
 </style></head>
-<body id="top" data-look="1">
+<body id="top" data-look="1"><a class="skip-link" href="#content">К содержанию</a>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
 <symbol id="logo" viewBox="0 0 46 36"><path d="M3 16v6m6-11v16M15 5v27M21 0v36M27 8v22M33 4v23m6-16v11m6-7v4" stroke="currentColor" stroke-width="3.5"/></symbol>
@@ -363,11 +387,11 @@ aside .row{gap:8px}
 </svg>
 <header><div class="wrap row">
 <a href="#top" class="brand"><svg><use href="#logo"/></svg>Частота МАИ</a>
-<nav id="links"><a href="#about">О лаборатории</a><a href="#map">Карта звуков</a><a href="#archive">Бортовой самописец</a></nav>
+<nav id="links"><a href="#lab">О лаборатории</a><a href="#map">Карта звуков</a><a href="#archive">Бортовой самописец</a></nav>
 <a class="meetLink" href="#meet">Встречи в 19:30 <span>↗</span></a>
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню">☰</button>
 </div></header>
-<main>
+<main id="content">
 <section id="about" class="wrap hero">
 <div>
 <div class="meta"><i></i> Студенческая лаборатория звука</div>
@@ -380,6 +404,18 @@ aside .row{gap:8px}
 <svg id="wave" viewBox="0 0 600 325" role="img" aria-label="Объёмная сетка звуковой волны"></svg>
 <div class="row"><button id="preview"><svg><use href="#play"/></svg><span>Послушать микс</span></button><span class="meta">00:10 &nbsp; / &nbsp; Демо</span></div>
 </div>
+</section>
+<section id="lab" class="wrap lab" aria-labelledby="lab-title">
+  <div>
+    <div class="meta">О лаборатории</div>
+    <h2 id="lab-title">От щелчка до общего ритма</h2>
+    <p>«Частота МАИ» — концепция студенческого кружка для тех, кому любопытно, как из повседневных звуков получается музыка. На сайте можно за пару минут попробовать работу лаборатории.</p>
+  </div>
+  <ol class="lab-route">
+    <li><a href="#map" id="route-listen">Послушать место</a><p>Выбери один из двух корпусов. В карточке можно услышать демозвук и открыть связанную с ним историю.</p></li>
+    <li><a href="#map" id="route-mix">Собрать микс</a><p>В режиме «Музыка» добавь реле и клавиши по очереди. Нажми на ту же точку, чтобы снять дорожку.</p></li>
+    <li><a href="#meet">Посмотреть встречу</a><p>Узнай, как проходит занятие и что пригодится в первый раз.</p></li>
+  </ol>
 </section>
 <section class="wrap block" id="map">
 <div class="sectionHead">
@@ -442,7 +478,7 @@ aside .row{gap:8px}
 <section class="wrap block" id="archive">
 <div class="meta">02 &nbsp; / &nbsp; Звуковой архив</div>
 <h2>Бортовой самописец</h2>
-<p class="intro">Один день в МАИ. Две записи и истории, которые за ними стоят.</p>
+<p class="intro">Две художественные зарисовки об одном дне в МАИ. В каждой можно послушать студийный демозвук и вернуться к его точке на карте.</p>
 <div class="log">
 <div class="entries">
 <div class="meta row"><span>Журнал записей</span><span>01 — 02</span></div>
@@ -466,7 +502,15 @@ aside .row{gap:8px}
 <section id="meet"><div class="wrap event">
 <div><div class="meta">03 &nbsp; / &nbsp; Встречи в 19:30</div><h2>Механический бит</h2><svg id="beat" viewBox="0 0 700 126" aria-hidden="true"></svg>
 <p>За час превратим звуки двух обычных предметов в общий ритм. В парах запишем звуки на телефон, выберем фрагменты и соберём из них петлю.</p>
-<p>Возьми телефон и наушники. Можно прийти одному, без музыкальной подготовки.</p></div>
+<div class="workshop">
+<h3>Как пройдёт занятие</h3>
+<ol>
+  <li><span>15 мин</span><p><strong>Запишем материал.</strong> В парах найдём два звучащих предмета и сделаем короткие дубли.</p></li>
+  <li><span>30 мин</span><p><strong>Соберём петлю.</strong> Выберем самые выразительные фрагменты и послушаем, как они сочетаются.</p></li>
+  <li><span>15 мин</span><p><strong>Послушаем работы.</strong> Покажем друг другу петли и обсудим, какие детали исходного звука сохранились.</p></li>
+</ol>
+<p><strong>Что взять.</strong> Телефон и наушники. Можно прийти одному, опыт работы со звуком не нужен.</p>
+</div></div>
 <div class="ticket"><div class="meta">Учебный пример</div>
 <h3>19 марта 2027</h3><strong>19:30–20:30</strong><p>Кампус МАИ · Место сбора уточняется</p>
 <button class="btn" id="join">Записаться на встречу <span>↗</span></button></div>
@@ -736,4 +780,6 @@ for(let i=0;i<165;i++){
   stripes+='<path d="M'+x+' '+(y-height)+'v'+2*height+'" stroke="white" stroke-width="'+(2+1.6*Math.cos(36*t))+'"/>';
 }
 $('beat').innerHTML=stripes;
+</script><script>document.getElementById('route-listen').addEventListener('click', () => mode(false));
+document.getElementById('route-mix').addEventListener('click', () => mode(true));
 </script></body></html>

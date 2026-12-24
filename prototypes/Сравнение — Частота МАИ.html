@@ -656,7 +656,7 @@ $(&#x27;beat&#x27;).innerHTML=stripes;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
-&lt;title&gt;Частота МАИ — лаборатория звука&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Студенческая лаборатория звука МАИ. Послушайте звуки кампуса, соберите микс и узнайте, как проходит первая встреча.&quot;&gt;&lt;title&gt;Частота МАИ — лаборатория звука&lt;/title&gt;
 &lt;style&gt;*{box-sizing:border-box}
 :root{--ink:#0c2143;--line:#b6c4d6;--paper:#f7f8f6;--fog:#e1e9f4;--blue:#164bc8;--orange:#ff5428}
 html{scroll-padding-top:82px}
@@ -1006,8 +1006,32 @@ aside .row{gap:8px}
   .ticket strong{font-size:8vw}
   .ticket .btn{font-size:16px}
 }
+
+/* Сценарий знакомства с лабораторией и программа встречи */
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:12px;background:white;color:#191a19;transform:translateY(-200%)}
+.skip-link:focus{transform:translateY(0)}
+.lab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-top:48px;padding-bottom:48px;border-block:1px solid var(--line)}
+.lab&gt;div{grid-column:span 5}
+.lab h2{margin:12px 0 16px;font:700 clamp(32px,3.8vw,56px)/1.04 Arial,sans-serif;letter-spacing:-.05em}
+.lab p{max-width:51ch;margin:0;color:#505050;line-height:1.55}
+.lab-route{grid-column:7/-1;list-style:none;padding:0;margin:0;counter-reset:lab}
+.lab-route li{position:relative;counter-increment:lab;padding:14px 0 14px 42px;border-bottom:1px solid var(--line)}
+.lab-route li:first-child{padding-top:0}
+.lab-route li::before{content:counter(lab, decimal-leading-zero);position:absolute;left:0;font:14px/26px &#x27;IBM Plex Mono&#x27;,monospace}
+.lab-route a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.lab-route p{margin-top:4px}
+.workshop{margin-top:32px}
+.workshop h3{margin:0 0 12px;font:700 22px/1.2 Arial,sans-serif}
+.workshop ol{max-width:58ch;list-style:none;padding:0;margin:0}
+.workshop li{display:grid;grid-template-columns:65px 1fr;gap:12px;padding:12px 0;border-top:1px solid #666}
+.workshop li&gt;span{font:14px/1.55 &#x27;IBM Plex Mono&#x27;,monospace;color:#ddd}
+.workshop li p{margin:0}
+@media(max-width:760px){
+  .lab{grid-template-columns:1fr;padding-block:32px}
+  .lab&gt;div,.lab-route{grid-column:1}
+}
 &lt;/style&gt;&lt;/head&gt;
-&lt;body id=&quot;top&quot; data-look=&quot;1&quot;&gt;
+&lt;body id=&quot;top&quot; data-look=&quot;1&quot;&gt;&lt;a class=&quot;skip-link&quot; href=&quot;#content&quot;&gt;К содержанию&lt;/a&gt;
 &lt;svg style=&quot;position:absolute;width:0;height:0&quot; aria-hidden=&quot;true&quot;&gt;
 &lt;defs&gt;
 &lt;symbol id=&quot;logo&quot; viewBox=&quot;0 0 46 36&quot;&gt;&lt;path d=&quot;M3 16v6m6-11v16M15 5v27M21 0v36M27 8v22M33 4v23m6-16v11m6-7v4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3.5&quot;/&gt;&lt;/symbol&gt;
@@ -1016,11 +1040,11 @@ aside .row{gap:8px}
 &lt;/svg&gt;
 &lt;header&gt;&lt;div class=&quot;wrap row&quot;&gt;
 &lt;a href=&quot;#top&quot; class=&quot;brand&quot;&gt;&lt;svg&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Частота МАИ&lt;/a&gt;
-&lt;nav id=&quot;links&quot;&gt;&lt;a href=&quot;#about&quot;&gt;О лаборатории&lt;/a&gt;&lt;a href=&quot;#map&quot;&gt;Карта звуков&lt;/a&gt;&lt;a href=&quot;#archive&quot;&gt;Бортовой самописец&lt;/a&gt;&lt;/nav&gt;
+&lt;nav id=&quot;links&quot;&gt;&lt;a href=&quot;#lab&quot;&gt;О лаборатории&lt;/a&gt;&lt;a href=&quot;#map&quot;&gt;Карта звуков&lt;/a&gt;&lt;a href=&quot;#archive&quot;&gt;Бортовой самописец&lt;/a&gt;&lt;/nav&gt;
 &lt;a class=&quot;meetLink&quot; href=&quot;#meet&quot;&gt;Встречи в 19:30 &lt;span&gt;↗&lt;/span&gt;&lt;/a&gt;
 &lt;button id=&quot;menu&quot; aria-controls=&quot;links&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Меню&quot;&gt;☰&lt;/button&gt;
 &lt;/div&gt;&lt;/header&gt;
-&lt;main&gt;
+&lt;main id=&quot;content&quot;&gt;
 &lt;section id=&quot;about&quot; class=&quot;wrap hero&quot;&gt;
 &lt;div&gt;
 &lt;div class=&quot;meta&quot;&gt;&lt;i&gt;&lt;/i&gt; Студенческая лаборатория звука&lt;/div&gt;
@@ -1033,6 +1057,18 @@ aside .row{gap:8px}
 &lt;svg id=&quot;wave&quot; viewBox=&quot;0 0 600 325&quot; role=&quot;img&quot; aria-label=&quot;Объёмная сетка звуковой волны&quot;&gt;&lt;/svg&gt;
 &lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;preview&quot;&gt;&lt;svg&gt;&lt;use href=&quot;#play&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Послушать микс&lt;/span&gt;&lt;/button&gt;&lt;span class=&quot;meta&quot;&gt;00:10 &amp;nbsp; / &amp;nbsp; Демо&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;lab&quot; class=&quot;wrap lab&quot; aria-labelledby=&quot;lab-title&quot;&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;meta&quot;&gt;О лаборатории&lt;/div&gt;
+    &lt;h2 id=&quot;lab-title&quot;&gt;От щелчка до общего ритма&lt;/h2&gt;
+    &lt;p&gt;«Частота МАИ» — концепция студенческого кружка для тех, кому любопытно, как из повседневных звуков получается музыка. На сайте можно за пару минут попробовать работу лаборатории.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ol class=&quot;lab-route&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#map&quot; id=&quot;route-listen&quot;&gt;Послушать место&lt;/a&gt;&lt;p&gt;Выбери один из двух корпусов. В карточке можно услышать демозвук и открыть связанную с ним историю.&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#map&quot; id=&quot;route-mix&quot;&gt;Собрать микс&lt;/a&gt;&lt;p&gt;В режиме «Музыка» добавь реле и клавиши по очереди. Нажми на ту же точку, чтобы снять дорожку.&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#meet&quot;&gt;Посмотреть встречу&lt;/a&gt;&lt;p&gt;Узнай, как проходит занятие и что пригодится в первый раз.&lt;/p&gt;&lt;/li&gt;
+  &lt;/ol&gt;
 &lt;/section&gt;
 &lt;section class=&quot;wrap block&quot; id=&quot;map&quot;&gt;
 &lt;div class=&quot;sectionHead&quot;&gt;
@@ -1095,7 +1131,7 @@ aside .row{gap:8px}
 &lt;section class=&quot;wrap block&quot; id=&quot;archive&quot;&gt;
 &lt;div class=&quot;meta&quot;&gt;02 &amp;nbsp; / &amp;nbsp; Звуковой архив&lt;/div&gt;
 &lt;h2&gt;Бортовой самописец&lt;/h2&gt;
-&lt;p class=&quot;intro&quot;&gt;Один день в МАИ. Две записи и истории, которые за ними стоят.&lt;/p&gt;
+&lt;p class=&quot;intro&quot;&gt;Две художественные зарисовки об одном дне в МАИ. В каждой можно послушать студийный демозвук и вернуться к его точке на карте.&lt;/p&gt;
 &lt;div class=&quot;log&quot;&gt;
 &lt;div class=&quot;entries&quot;&gt;
 &lt;div class=&quot;meta row&quot;&gt;&lt;span&gt;Журнал записей&lt;/span&gt;&lt;span&gt;01 — 02&lt;/span&gt;&lt;/div&gt;
@@ -1119,7 +1155,15 @@ aside .row{gap:8px}
 &lt;section id=&quot;meet&quot;&gt;&lt;div class=&quot;wrap event&quot;&gt;
 &lt;div&gt;&lt;div class=&quot;meta&quot;&gt;03 &amp;nbsp; / &amp;nbsp; Встречи в 19:30&lt;/div&gt;&lt;h2&gt;Механический бит&lt;/h2&gt;&lt;svg id=&quot;beat&quot; viewBox=&quot;0 0 700 126&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;
 &lt;p&gt;За час превратим звуки двух обычных предметов в общий ритм. В парах запишем звуки на телефон, выберем фрагменты и соберём из них петлю.&lt;/p&gt;
-&lt;p&gt;Возьми телефон и наушники. Можно прийти одному, без музыкальной подготовки.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;workshop&quot;&gt;
+&lt;h3&gt;Как пройдёт занятие&lt;/h3&gt;
+&lt;ol&gt;
+  &lt;li&gt;&lt;span&gt;15 мин&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Запишем материал.&lt;/strong&gt; В парах найдём два звучащих предмета и сделаем короткие дубли.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span&gt;30 мин&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Соберём петлю.&lt;/strong&gt; Выберем самые выразительные фрагменты и послушаем, как они сочетаются.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span&gt;15 мин&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Послушаем работы.&lt;/strong&gt; Покажем друг другу петли и обсудим, какие детали исходного звука сохранились.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;Что взять.&lt;/strong&gt; Телефон и наушники. Можно прийти одному, опыт работы со звуком не нужен.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;ticket&quot;&gt;&lt;div class=&quot;meta&quot;&gt;Учебный пример&lt;/div&gt;
 &lt;h3&gt;19 марта 2027&lt;/h3&gt;&lt;strong&gt;19:30–20:30&lt;/strong&gt;&lt;p&gt;Кампус МАИ · Место сбора уточняется&lt;/p&gt;
 &lt;button class=&quot;btn&quot; id=&quot;join&quot;&gt;Записаться на встречу &lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
@@ -1389,6 +1433,8 @@ for(let i=0;i&lt;165;i++){
   stripes+=&#x27;&lt;path d=&quot;M&#x27;+x+&#x27; &#x27;+(y-height)+&#x27;v&#x27;+2*height+&#x27;&quot; stroke=&quot;white&quot; stroke-width=&quot;&#x27;+(2+1.6*Math.cos(36*t))+&#x27;&quot;/&gt;&#x27;;
 }
 $(&#x27;beat&#x27;).innerHTML=stripes;
+&lt;/script&gt;&lt;script&gt;document.getElementById(&#x27;route-listen&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; mode(false));
+document.getElementById(&#x27;route-mix&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; mode(true));
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 </template>
 <script>
