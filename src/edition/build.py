@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+from runpy import run_path
 from html import escape
 
 base = Path(__file__).resolve().parent
@@ -24,7 +25,15 @@ html = html.replace('<a href="#about">О лаборатории</a>', '<a href="
 html = html.replace('<main>', '<main id="content">')
 html = html.replace('<title>', '<meta name="description" content="Студенческая лаборатория звука МАИ. Послушайте звуки кампуса, соберите микс и узнайте, как проходит первая встреча."><title>')
 html = html.replace('Один день в МАИ. Две записи и истории, которые за ними стоят.',
-                    'Две художественные зарисовки об одном дне в МАИ. В каждой можно послушать студийный демозвук и вернуться к его точке на карте.')
+                    'Пять художественных зарисовок о том, как звучит учебный день. Первые две связаны с картой, ещё три можно открыть ниже.')
+archive = run_path(str(base/'archive.py'))['render_archive']
+archive_end = '</article></div></section>'
+assert archive_end in html
+html = html.replace(archive_end, '</article></div>' + archive(base, root.parent/'assets/audio') + '</section>', 1)
+html = html.replace('function stop() {', """function stop(keepClip) {
+  document.querySelectorAll('.field-note audio').forEach(clip => {
+    if (clip !== keepClip) clip.pause();
+  });""")
 css = (base/'edition.css').read_text(encoding='utf8')
 html = html.replace('</head>', '<style>'+css+'</style></head>')
 html = html.replace('</body>', '<script>' + (base/'edition.js').read_text(encoding='utf8') + '</script></body>')

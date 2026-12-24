@@ -130,3 +130,20 @@ aside .row{gap:8px}
   .lab{grid-template-columns:1fr;padding-block:32px}
   .lab>div,.lab-route{grid-column:1}
 }
+
+.field-notes{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.field-notes>h3{margin:0 0 12px;font:700 clamp(25px,3vw,40px)/1.1 Arial,sans-serif;letter-spacing:-.04em}
+.field-notes>p{margin:0 0 24px;max-width:65ch;color:#505050;line-height:1.55}
+.field-notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.field-note{border:1px solid var(--line);border-radius:4px;background:white}
+.field-note summary{position:relative;display:grid;gap:6px;padding:20px 46px 20px 20px;list-style:none;cursor:pointer}
+.field-note summary::-webkit-details-marker{display:none}
+.field-note summary::after{content:"+";position:absolute;right:20px;top:20px;font-size:21px}
+.field-note[open] summary::after{content:"−"}
+.field-note summary time{font:14px 'IBM Plex Mono',monospace}
+.field-note summary strong{font-size:20px;line-height:1.15}
+.field-note summary span{color:#505050}
+.field-note-body{padding:0 20px 20px}
+.field-note-body p{margin:0 0 12px;line-height:1.55}
+.field-note audio{display:block;width:100%;margin-top:8px}
+@media(max-width:850px){.field-notes-grid{grid-template-columns:1fr}}
