@@ -43,7 +43,7 @@
 <div class="desk">
 <div class="scheme">
 <div class="atlas">
-<svg viewBox="0 0 875 510" role="img" aria-label="Основная территория МАИ по схеме вуза. Корпус 1 слева от Ритуальной площади на схеме, корпус 7 вдоль Ленинградского шоссе.">
+<svg viewBox="0 0 875 510" role="img" aria-label="Схема основной территории МАИ с пятью звуковыми точками у корпуса 1, корпуса 7, ГУК, ГАК и ДКиТ.">
 <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#cad6e5" stroke-width="1"/></pattern></defs>
 <rect width="875" height="510" fill="url(#grid)"/>
 <path d="M29 24H885M90 24L10 310M20 272H233L475 510M480 514L885 110" fill="none" stroke="#fff" stroke-width="28"/>
@@ -64,10 +64,14 @@
 </svg>
 <button class="pin one" data-point="0"><b>01</b><span>Корпус 1</span></button>
 <button class="pin two" data-point="1"><b>02</b><span>Корпус 7</span></button>
+<button class="pin stairs" data-point="2"><b>03</b><span>Лестница</span></button>
+<button class="pin door" data-point="3"><b>04</b><span>Коридор</span></button>
+<button class="pin paper" data-point="4"><b>05</b><span>Бумага</span></button>
 </div>
 <button id="fullMap">⤢ &nbsp; Вся схема МАИ</button>
 </div>
-<div class="smallList"><button data-point="0">01 · Корпус 1</button><button data-point="1">02 · Корпус 7</button></div>
+<div class="smallList"><button data-point="0">01 · Корпус 1</button><button data-point="1">02 · Корпус 7</button>
+<button data-point="2">03 · Лестница</button><button data-point="3">04 · Коридор</button><button data-point="4">05 · Бумага</button></div>
 <aside>
 <div id="detail">
 <div class="row meta"><span id="number"></span><span>Демозвук</span></div>
@@ -81,6 +85,9 @@
 <h3 id="count" aria-live="polite"></h3>
 <button class="track" data-point="0">01 &nbsp; Реле · пульс</button>
 <button class="track" data-point="1">02 &nbsp; Клавиши · ритм</button>
+<button class="track" data-point="2">03 &nbsp; Шаги</button>
+<button class="track" data-point="3">04 &nbsp; Дверь</button>
+<button class="track" data-point="4">05 &nbsp; Бумага</button>
 <button class="btn" id="pause">Пауза</button>
 <button id="reset">Остановить всё</button>
 </div>
@@ -88,7 +95,11 @@
 </aside>
 </div>
 </section>
-<div class="wrap mapNote">Демозвуки привязаны к корпусам условно. Основа — <a href="https://hr.mai.ru/campus-mai/" target="_blank" rel="noopener">схема МАИ ↗</a></div>
+<div class="wrap mapNote">Метки показывают условные места для демозвуков. Новые эффекты взяты из открытых записей CC0:
+<a href="https://freesound.org/people/Sclolex/sounds/210573/">шаги</a>,
+<a href="https://freesound.org/people/laura222/sounds/260221/">дверь</a>,
+<a href="https://freesound.org/people/Anthousai/sounds/398897/">бумага</a>.
+Основа схемы — <a href="https://hr.mai.ru/campus-mai/" target="_blank" rel="noopener">схема МАИ ↗</a></div>
 <dialog id="original" aria-label="Полная схема МАИ"><form method="dialog"><button class="close" aria-label="Закрыть схему">×</button></form>
 <img src="campus.gif" alt="Полная схема корпусов МАИ с сайта университета"></dialog>
 <section class="wrap block" id="archive">

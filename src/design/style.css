@@ -173,3 +173,11 @@ i{background:var(--orange)}
 #trace{height:48px}
 .intro{font-size:16px}
 }
+
+.atlas .stairs{left:54%;top:74%}
+.atlas .door{left:43%;top:23%}
+.atlas .paper{left:39%;top:62%}
+@media(max-width:760px){
+  .smallList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .smallList button:last-child:nth-child(odd){grid-column:1/-1}
+}

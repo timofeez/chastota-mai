@@ -1,7 +1,10 @@
 const $ = id => document.getElementById(id);
 const places = [
   {file:'relay', name:'Щелчок реле', room:'Корпус 1 · Учебная лаборатория'},
-  {file:'keys', name:'Стук клавиш', room:'Корпус 7 · Компьютерный класс'}
+  {file:'keys', name:'Стук клавиш', room:'Корпус 7 · Компьютерный класс'},
+  {file:'stairs', name:'Шаги на лестнице', room:'ГУК · Лестница'},
+  {file:'door', name:'Дверь в коридоре', room:'ГАК · Коридор'},
+  {file:'paper', name:'Шорох бумаги', room:'ДКиТ · Зона занятий'}
 ];
 const data = {}; // В автономной сборке сюда встраиваются WAV.
 const peaks = [];
@@ -11,6 +14,7 @@ let ctx, version = 0, sources = [], started = 0, offset = 0, current = '';
 let music = false, selected = 0;
 const active = new Set();
 const levels = [];
+const trackGain = i => active.has(i) ? Math.min(1, 1.8 / active.size) : 0;
 const visibleControls = new Set();
 function updatePlayer() {
   const control = current === 'archive' ? 'audition' : current === 'preview' ? 'preview' : current === 'mix' ? 'pause' : 'listen';
@@ -64,7 +68,7 @@ async function play(kind) {
     const loop = kind === 'mix';
     const field = kind === 'campus' || kind === 'archive';
     const files = field ? [places[kind==='archive'?entry:selected].file+'-campus'] :
-      places.map(p=>p.file+'-loop');
+      (kind === 'preview' ? places.slice(0, 2) : places).map(p=>p.file+'-loop');
     const clips = await Promise.all(files.map(loadClip));
     if (version !== ticket) return;
     started = ctx.currentTime + 0.02;
@@ -75,7 +79,7 @@ async function play(kind) {
       // Обе петли идут по одним часам, меняется только громкость.
       if (loop) {
         const level = ctx.createGain();
-        level.gain.value = active.has(levels.length) ? 1 : 0;
+        level.gain.value = trackGain(levels.length);
         s.connect(level).connect(ctx.destination);
         levels.push(level);
       } else s.connect(ctx.destination);
@@ -122,6 +126,7 @@ function render() {
   $('number').textContent = 'Точка 0'+(selected+1);
   $('title').textContent = point.name;
   $('place').textContent = point.room;
+  $('storyLink').hidden = selected >= 2;
 
   $('listen').textContent = current==='campus' ? '■ Стоп' : '▶ Слушать';
   $('time').textContent = '0:00 / 0:03';
@@ -135,12 +140,12 @@ function render() {
   $('audition').setAttribute('aria-label',current==='archive'?'Остановить запись':'Слушать запись');
   document.querySelectorAll('.entry').forEach((el,i)=>el.setAttribute('aria-pressed',entry===i));
   $('count').textContent = !count ? 'Выбери точки' : current === 'mix' ?
-    (count===1?'Звучит 1 из 2':'Звучат 2 из 2') : 'Микс на паузе';
+    ((count===1?'Звучит ':'Звучат ') + count + ' из ' + places.length) : 'Микс на паузе';
   $('pause').disabled = $('reset').disabled = !count;
   $('pause').textContent = current==='mix' ? 'Пауза' : count ? 'Продолжить' : 'Пауза';
   $('preview').querySelector('span').textContent = current==='preview' ? 'Остановить микс' : 'Послушать микс';
   updatePlayer();
-  $('player').querySelector('span').textContent = current==='mix' ? 'Микс · '+count+' из 2' :
+  $('player').querySelector('span').textContent = current==='mix' ? 'Микс · '+count+' из '+places.length :
     current==='archive' ? places[entry].name : current==='campus' ? point.name : 'Демомикс';
 }
 
@@ -177,7 +182,7 @@ document.querySelectorAll('[data-point]').forEach(el=>{
     else active.add(selected);
     if (!active.size) return reset();
     if (current !== 'mix') return play('mix');
-    levels.forEach((level,i)=>level.gain.setTargetAtTime(active.has(i)?1:0,ctx.currentTime,0.004));
+    levels.forEach((level,i)=>level.gain.setTargetAtTime(trackGain(i),ctx.currentTime,0.004));
     render();
   };
 });

@@ -8,7 +8,7 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 clips = {}
 peaks = []
-for point in ('relay', 'keys'):
+for point in ('relay', 'keys', 'stairs', 'door', 'paper'):
     for mode in ('campus', 'loop'):
         name = f'{point}-{mode}'
         wav = (here.parents[1] / 'assets/audio' / f'{name}.wav').read_bytes()
